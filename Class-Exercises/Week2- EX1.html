@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Favourite City</title>
+    <link rel="stylesheet" href="Assets/CSS /mystyle.css">
+</head>
+<body>
+    <!-- Heading and Description -->
+    <h1>Montréal</h1>
+    <p>Montréal is my <strong>favourite city</strong> in Canada.</p>
+    <p>It is a beautiful city with <em>great food, culture, and history</em>.</p>
+    <p><a href="#gallery">Jump to the Gallery</a></p>
+    <hr>
+    <!-- Tourist Attractions -->
+    <h2>Top 5 Attractions</h2>
+    <ul>
+        <li>Old Montréal</li>
+        <li>Mount Royal</li>
+        <li>Notre-Dame Basilica</li>
+        <li>Jean-Talon Market</li>
+        <li>Old Port</li>
+    </ul>
+    <!-- Things to Do -->
+    <h2>5 Things to Do</h2>
+    <ol>
+        <li>Eat poutine</li>
+        <li>Visit museums</li>
+        <li>Walk in the Old Port</li>
+        <li>Enjoy the city view</li>
+        <li>Try local cafés</li>
+    </ol>
+    <hr>
+    <!-- Images -->
+    <h2 id="gallery">Photo Gallery</h2>
+    <img src="https://www.clc-sic.ca/sites/default/files/images/Old%20Port%20of%20Montreal%20-%202025%20update%202%20cropped_1.jpg"
+         alt="Old Port of Montreal" width="300">
+    <img src="https://res.cloudinary.com/villemontreal/image/upload/v1737574143/portail/kkobg7fzmitlbzwwlyqn.jpg"
+         alt="Mount Royal in winter" width="300">
+    <hr>
+    <!-- Links -->
+    <h2>Useful Links</h2>
+    <p><a href="https://www.mtl.org/en">Tourism Website</a></p>
+    <p><a href="https://www.mtl.org/en" target="_blank">Open in New Tab</a></p>
+    <p><a href="#gallery">Go to Photo Gallery</a></p>
+    <hr>
+    <!-- Table -->
+    <h2>Attraction Information</h2>
+    <table border="1">
+        <tr>
+            <th>Attraction</th>
+            <th>Location</th>
+            <th>Price</th>
+        </tr>
+        <tr>
+            <td>Mount Royal Park</td>
+            <td>Mount Royal</td>
+            <td>Free</td>
+        </tr>
+        <tr>
+            <td>Old Port</td>
+            <td>Old Montréal</td>
+            <td>Free</td>
+        </tr>
+        <tr>
+            <td>Jean-Talon Market</td>
+            <td>Little Italy</td>
+            <td>Free</td>
+        </tr>
+    </table>
+    <hr>
+    <!-- Video and PDF -->
+    <h2>Discover Montréal</h2>
+    <iframe width="400" height="225"
+        src="https://www.youtube.com/embed/psTC-7Hx8l8"
+        title="Montréal Video"
+        allowfullscreen>
+    </iframe>
+    <h3>Tourist Map</h3>
+    <embed
+        src="https://dam.mtl.org/m/37fe0baee794db7c/original/Carte-touristique-officielle-2025-2026-Official-Tourist-Map.pdf"
+        type="application/pdf"
+        width="400" height="300">
+    <hr>
+    <!-- Visit Form -->
+    <h2>Plan Your Visit</h2>
+    <form>
+        <p>Name: <input type="text" name="name"></p>
+        <p>Email: <input type="email" name="email"></p>
+        <p>When will you visit?</p>
+        <select name="season">
+            <option>Spring</option>
+            <option>Summer</option>
+            <option>Fall</option>
+            <option>Winter</option>
+        </select>
+
+        <p>How long will you stay?</p>
+        <input type="radio" name="days" value="1"> 1 Day
+        <input type="radio" name="days" value="3"> 3 Days
+        <input type="radio" name="days" value="7"> 1 Week
+
+        <p>What do you like?</p>
+        <input type="checkbox" name="food"> Food
+        <input type="checkbox" name="nature"> Nature
+        <input type="checkbox" name="history"> History
+
+        <p>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </p>
+    </form>
+
+    <hr>
+
+    <!-- Footer -->
+    <footer>
+        <p><small>My Favourite City: Montréal</small></p>
+    </footer>
+
+</body>
+</html>
