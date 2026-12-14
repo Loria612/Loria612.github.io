@@ -620,9 +620,9 @@ nav a { justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
     font-size: clamp(1.125rem, 1.23vw, 1.625rem);
     overflow-wrap: anywhere;
 }
-.note p:first-child {
+.letter-question {
     font: 700 clamp(1.5rem, 2.25vw, 3rem)/1.15 var(--heading-font);
-    text-wrap: balance;
+    letter-spacing: normal;
     margin-bottom: 1rem;
 }
 .note a { margin-top: 1rem; }
@@ -680,7 +680,7 @@ nav a { justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
 }
 @media (max-width: 23rem) {
     .note { padding: 3.75rem 1rem 1rem; }
-    .note p:first-child { font-size: 1.375rem; margin-bottom: .75rem; }
+    .letter-question { font-size: 1.375rem; margin-bottom: .75rem; }
     .note a { margin-top: .625rem; }
     .socials { row-gap: 0; }
     .socials a:first-child { width: 100%; justify-content: center; }
@@ -1234,7 +1234,7 @@ nav a { justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
     .feature-copy p { font-size: 1rem; }
     .headline { margin-bottom: .5rem; }
     .feature-copy .text-link { margin-top: .5rem; }
-    .note p:first-child { font-size: 1.5rem; }
+    .letter-question { font-size: 1.5rem; }
 }
 @media (min-width: 54.01rem) and (max-height: 44rem) {
     .mailbox { padding-block: 1.5rem; }
