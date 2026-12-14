@@ -6,11 +6,11 @@
     <title>About | Suyi Liu, Game UI and Interaction Designer</title>
     <!-- The browser tab and the header use the same SL logo. -->
     <link rel="icon" href="assets/SL-spaced.svg" type="image/svg+xml" sizes="any">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="portfolio.css">
 </head>
 <body class="about" id="top">
     <!-- Skip repeated navigation when browsing with a keyboard. -->
-    <a class="skip" href="#main">Skip to main content</a>
+    <a class="skip" href="#main"><span class="link-text">Skip to main content</span></a>
 
     <!-- Site header. The same four links appear in the same order on every page. -->
     <header>
@@ -20,88 +20,179 @@
                 <img class="site-logo" src="assets/SL-spaced.svg" width="460" height="320"
                      alt="Suyi Liu home">
             </a>
-            <nav aria-label="Main">
-                <a href="index.html">Home</a>
-                <a href="about.html" aria-current="page">About</a>
-                <a href="projects.html">Projects</a>
-                <a href="contact.html">Contact</a>
+            <!-- The phone menu toggles the same links used on desktop. -->
+            <details class="menu-toggle">
+                <summary aria-controls="main-nav">
+                    <span class="sr-only">Main menu</span>
+                    <span class="menu-icon" aria-hidden="true"></span>
+                </summary>
+            </details>
+            <nav id="main-nav" aria-label="Main">
+                <a href="index.html"><span class="link-text">Home</span></a>
+                <a href="about.html" aria-current="page"><span class="link-text">About</span></a>
+                <a href="projects.html"><span class="link-text">Projects</span></a>
+                <a href="contact.html"><span class="link-text">Contact</span></a>
             </nav>
         </div>
     </header>
 
     <main id="main">
-        <!-- The profile links directly to the downloadable CV. -->
-        <section class="intro wash">
-            <div class="wrap">
-                <h1>About me</h1>
-                <p class="lead">
-                    I’m Suyi Liu, a game UI and interaction designer in Montréal.
-                    I design for moments when people need to make a decision,
-                    from moving in a game to choosing a transit route.
-                </p>
-                <a class="cv-link action" href="assets/Suyi-Liu-CV.pdf" download>Download my CV (PDF)</a>
-            </div>
-        </section>
+        <!-- Introduce my work and link to the downloadable CV. -->
+        <section class="profile wash">
+            <div class="wrap profile-intro">
+                <div>
+                    <h1>About <span class="highlight">me</span></h1>
+                    <p class="lead">I’m Suyi Liu, a game UI and interaction designer in Montréal.
+                        I&nbsp;design for moments when people need to make a decision,
+                        from moving in a game to choosing a transit route.</p>
+                    <a class="cv-link action" href="assets/Suyi-Liu-CV.pdf" download>
+                        Download my CV (PDF)
+                    </a>
+                </div>
 
-        <!-- Keep the two Tencent internships separate and list the summers worked. -->
-        <section class="story-row">
-            <div class="wrap split-story">
-                <h2>Experience</h2>
-                <div class="entries timeline">
-                    <div>
-                        <h3>Tencent Games</h3>
-                        <p>Publishing operations and player research intern (remote),
-                            November 10, 2026–present</p>
-                    </div>
-                    <div>
-                        <h3>Tencent Games</h3>
-                        <p>Game publishing and operations intern, June–August 2026</p>
-                    </div>
-                    <div>
-                        <h3>Bilibili</h3>
-                        <p>Game design intern, December 2025–February 2026</p>
-                    </div>
-                    <div>
-                        <h3>Creative Minds Studio</h3>
-                        <p>Brand and UX designer, September 2023–April 2025</p>
-                    </div>
-                    <div>
-                        <h3>Hangzhou Jiaman</h3>
-                        <p>Marketing and communications, summers of 2019, 2020, 2021 and 2023</p>
-                    </div>
+                <!-- Reuse the homepage portrait in a small photo frame. -->
+                <div class="profile-photo">
+                    <img src="assets/suyi-liu.png" width="1254" height="1254"
+                         alt="Suyi Liu with a teddy bear in a lilac sweater.">
+                    <img class="heart-sticker" src="assets/pixel-heart.svg"
+                         width="36" height="32" alt="">
                 </div>
             </div>
         </section>
 
-        <!-- Keep each degree and its graduation date with the school name. -->
+        <!-- List each internship separately. Hangzhou was four distinct summers. -->
+        <section class="story-row">
+            <div class="wrap profile-grid">
+                <h2>
+                    Experience
+                    <img src="assets/pixel-experience.svg" alt="" width="34" height="30">
+                </h2>
+                <ol class="timeline">
+                    <li>
+                        <p class="dates">
+                            <time datetime="2026-11-10">Nov 10, 2026</time> –
+                            <span class="present">Present</span>
+                        </p>
+                        <div>
+                            <h3>Tencent Games</h3>
+                            <p>Publishing Operations &amp; Player Research Intern (remote)</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="dates">
+                            <time datetime="2026-06">Jun 2026</time> –
+                            <time datetime="2026-08">Aug 2026</time>
+                        </p>
+                        <div>
+                            <h3>Tencent Games</h3>
+                            <p>Game Publishing &amp; Operations Intern</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="dates">
+                            <time datetime="2025-12">Dec 2025</time> –
+                            <time datetime="2026-02">Feb 2026</time>
+                        </p>
+                        <div>
+                            <h3>Bilibili</h3>
+                            <p>Game Design Intern</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="dates">
+                            <time datetime="2023-09">Sep 2023</time> –
+                            <time datetime="2025-04">Apr 2025</time>
+                        </p>
+                        <div>
+                            <h3>Creative Minds Studio</h3>
+                            <p>Brand &amp; UX Designer</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="dates">
+                            Summers of <time datetime="2019">2019</time>, <time datetime="2020">2020</time>,
+                            <time datetime="2021">2021</time> and <time datetime="2023">2023</time>
+                        </p>
+                        <div>
+                            <h3>Hangzhou Jiaman</h3>
+                            <p>Marketing &amp; Communications</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- The dates include the expected graduation month at McGill. -->
         <section class="story-row wash">
-            <div class="wrap split-story">
-                <h2>Education</h2>
-                <div class="entries timeline">
-                    <div>
-                        <h3>McGill University</h3>
-                        <p>Master of Information Studies, expected June 2027</p>
-                    </div>
-                    <div>
-                        <h3>University of Saskatchewan</h3>
-                        <p>Bachelor’s in Interactive Systems Design, June 2023</p>
-                    </div>
-                </div>
+            <div class="wrap">
+                <h2>
+                    Education
+                    <img src="assets/pixel-education.svg" alt="" width="34" height="30">
+                </h2>
+                <ol class="degrees">
+                    <li>
+                        <p class="dates">
+                            <time datetime="2025-09">Sep 2025</time> –
+                            <time datetime="2027-06">Jun 2027</time>
+                            (expected)
+                        </p>
+                        <div>
+                            <h3>McGill University</h3>
+                            <p>Master of Information Studies</p>
+                        </div>
+                    </li>
+                    <li>
+                        <p class="dates">
+                            <time datetime="2019-09">Sep 2019</time> –
+                            <time datetime="2023-06">Jun 2023</time>
+                        </p>
+                        <div>
+                            <h3>University of Saskatchewan</h3>
+                            <p>Bachelor of Arts and Science in Interactive Systems Design</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- Separate design methods from the tools I use. -->
-        <section class="story-row">
-            <div class="wrap split-story">
-                <h2>Skills</h2>
-                <div class="entries">
+        <!-- Keep each skill under the heading that describes it. -->
+        <section class="story-row" id="skills" aria-labelledby="skills-title">
+            <div class="wrap">
+                <h2 id="skills-title"><span class="highlight">Skills</span></h2>
+                <p class="skills-intro">I sketch ideas, build prototypes and test them with players.</p>
+                <div class="skill-groups">
                     <div>
-                        <h3>Design and research</h3>
-                        <p>Game UI, storyboarding, prototyping, interviews and usability testing</p>
+                        <img src="assets/skill-brush.png" alt="" width="520" height="520">
+                        <h3>Design</h3>
+                        <ul>
+                            <li>Graphic design</li>
+                            <li>Game design</li>
+                            <li>UI/UX design</li>
+                            <li>Game UI</li>
+                            <li>Storyboarding</li>
+                            <li>Prototyping</li>
+                        </ul>
                     </div>
                     <div>
+                        <img src="assets/skill-lens.png" alt="" width="520" height="520">
+                        <h3>Research</h3>
+                        <ul>
+                            <li>Interviews</li>
+                            <li>Usability testing</li>
+                            <li>Survey design</li>
+                            <li>Competitive analysis</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="assets/skill-key.png" alt="" width="520" height="520">
                         <h3>Tools</h3>
-                        <p>Figma, Unity, Photoshop, Illustrator, Blender, React and TypeScript</p>
+                        <ul>
+                            <li>Figma</li>
+                            <li>Unity</li>
+                            <li>Photoshop</li>
+                            <li>Illustrator</li>
+                            <li>Blender</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -111,40 +202,71 @@
     <!-- The browser opens and closes this letter without a script. -->
     <footer class="signoff">
         <div class="wrap">
-            <details class="letter">
-                <!-- The greeting and the picture form one keyboard-friendly control. -->
-                <summary>
-                    <span class="greeting">
-                        Hey,<br>Player 2!
-                        <span class="stamp">
-                            <span class="read">Open my note <span aria-hidden="true">+</span></span>
-                            <span class="close">Close my note <span aria-hidden="true">−</span></span>
+            <div class="mailbox">
+                <div class="mail-intro">
+                    <p class="greeting">Over<br>to you!</p>
+                    <p class="mail-hint">
+                        <span>
+                            What stood out first?
+                            <span class="tap-hint">Tap to open.</span>
+                            <span class="click-hint">Click to open.</span>
                         </span>
-                    </span>
-                    <img src="assets/player-mail.svg" alt="" width="720" height="500">
-                </summary>
-
-                <!-- Only the reply link opens the visitor's mail app. -->
-                <div class="note">
-                    <p>Which game taught you a move without saying a word?</p>
-                    <p>Was it a flash of light, a sound, or something else?
-                        I’d love to hear what tipped you off.</p>
-                    <a class="text-link" href="mailto:suyiliu888@gmail.com">
-                        <span class="link-text">Reply to Suyi</span> <span aria-hidden="true">↗</span>
-                    </a>
+                        <img class="pixel-hand" src="assets/pixel-hand.svg" width="64" height="48" alt="">
+                    </p>
+                    <p class="mail-open-hint">I’d love to hear your take.</p>
                 </div>
-            </details>
+
+                <details class="letter">
+                    <!-- Click the envelope or press Enter. The same control becomes a close icon. -->
+                    <summary>
+                        <span class="read sr-only">Open the envelope</span>
+                        <!-- The silent loop has a still cover for visitors who turn motion off. -->
+                        <span class="envelope" aria-hidden="true">
+                            <video tabindex="-1" autoplay muted loop playsinline width="864" height="600"
+                                   poster="assets/player-mail.svg">
+                                <source src="assets/player-mail.webm" type="video/webm"
+                                        media="(prefers-reduced-motion: no-preference)">
+                            </video>
+                            <img src="assets/player-mail.svg" alt="" width="720" height="500">
+                        </span>
+
+                        <span class="mail-close">
+                            <span class="sr-only">Close letter</span>
+                            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor"
+                                      stroke-width="2.5"/>
+                            </svg>
+                        </span>
+                    </summary>
+
+                    <!-- Each page asks a different question. Only Reply opens the mail app. -->
+                    <div class="note">
+                        <p>What’s the first detail you notice in a new game?</p>
+                        <p>I always look at how a menu tells me where to go next.
+                            What catches your eye before you even start playing?</p>
+                        <a class="text-link" href="mailto:suyiliu888@gmail.com">
+                            <span class="link-text">Reply to Suyi</span>
+                            <span class="arrow" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                </details>
+            </div>
 
             <!-- Keep the contact links available even when the note is closed. -->
             <div class="credits">
                 <p>© Suyi Liu 2026</p>
                 <div class="socials">
-                    <a href="mailto:suyiliu888@gmail.com">suyiliu888@gmail.com</a>
-                    <a href="https://ca.linkedin.com/in/suyi-liu-338559281">LinkedIn</a>
-                    <a href="https://loria6.itch.io">itch.io</a>
+                    <a href="mailto:suyiliu888@gmail.com">
+                        <span class="link-text">suyiliu888@gmail.com</span>
+                    </a>
+                    <a href="https://ca.linkedin.com/in/suyi-liu-338559281">
+                        <span class="link-text">LinkedIn</span>
+                    </a>
+                    <a href="https://loria6.itch.io"><span class="link-text">itch.io</span></a>
                 </div>
                 <a class="text-link" href="#top">
-                    <span class="link-text">Back to top</span> <span aria-hidden="true">↑</span>
+                    <span class="link-text">Back to top</span>
+                    <span class="arrow arrow-up" aria-hidden="true"></span>
                 </a>
             </div>
         </div>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="900" viewBox="0 0 1560 900" fill="none">
+    <!-- A quiet route map behind the four screens. -->
+    <defs>
+        <linearGradient id="field" x1="0" x2="1" y1="1" y2="0">
+            <stop stop-color="#4c50a9"/>
+            <stop offset="1" stop-color="#808ce6"/>
+        </linearGradient>
+    </defs>
+    <path fill="url(#field)" d="M0 0h1560v900H0z"/>
+    <g stroke="#cfe8ff" stroke-opacity=".26" stroke-width="4">
+        <path d="M-40 130h208q68 0 117 49l360 360q54 54 118 54h124q67 0 121-54l267-267q56-56 118-56h230"/>
+        <path d="M280 950V779q0-56 42-98l295-295q42-42 93-42h136q58 0 98 40l330 330q53 53 122 53h239"/>
+        <path d="M930-40v105q0 50-40 90L300 745q-45 45-93 45H-20"/>
+        <circle cx="450" cy="344" r="10"/>
+        <circle cx="1104" cy="544" r="10"/>
+        <circle cx="1400" cy="216" r="10"/>
+    </g>
+</svg>

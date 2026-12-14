@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 24" shape-rendering="crispEdges">
+  <!-- A white pixel glove points to the envelope. -->
+  <path fill="#1c1027" d="M1 9H8V7H10V5H12V3H14V1H18V2H19V5H18V7H29V8H31V13H29V14H23V17H22V20H20V22H9V21H1Z"/>
+  <path fill="white" d="M7 11H9V9H11V7H13V5H15V3H17V5H16V7H15V9H29V12H18V14H21V16H17V17H20V19H18V20H10V19H7Z"/>
+  <path fill="#dab9fb" d="M7 16H9V18H12V19H18V20H10V19H7ZM19 11H29V12H19ZM17 15H21V16H17Z"/>
+  <path fill="#c590ff" d="M3 11H6V19H3Z"/>
+  <path fill="white" d="M3 12H5V14H3Z"/>
+</svg>

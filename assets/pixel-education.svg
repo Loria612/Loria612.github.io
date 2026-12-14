@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 30" shape-rendering="crispEdges">
+    <!-- A mortarboard and tassel mark the two degrees. -->
+    <path fill="#1c1027" d="M0 9h4V7h4V5h4V3h3V1h4v2h3v2h4v2h4v2h4v4h-2v6h1v2h1v6h-6v-6h1v-2h1v-5h-2v8h-3v2h-4v2h-8v-2H9v-2H6v-8H4v-1H0z"/>
+    <path fill="#b182ea" d="M8 15h2v1h4v2h6v-2h4v-1h2v6h-3v2h-4v1h-4v-1h-4v-2H8z"/>
+    <path fill="#7443a3" d="M8 16h3v1h3v1h6v-1h3v-1h3v3h-4v1H12v-1H8z"/>
+    <path fill="#e5bfff" d="M4 10h3V9h3V7h4V5h2V4h2v1h2v2h4v2h3v1h3v1h-3v1h-3v2h-4v2h-6v-2h-4v-2H7v-1H4z"/>
+    <path fill="white" d="M6 10h2V9h2V7h4V5h2V4h2v2h-3v2h-4v2H8v1H6z"/>
+    <path fill="#1c1027" d="M15 9h4v1h5v1h3v2h-4v-1h-8z"/>
+    <path fill="#ff67ad" d="M30 21h2v4h-2z"/>
+</svg>

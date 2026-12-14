@@ -1,0 +1,1865 @@
+/* The fonts are bundled locally, so they work without a network connection. */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("assets/fonts/bricolage.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: "DM Sans";
+    src: url("assets/fonts/dm-sans.woff2") format("woff2");
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+/* Page colours, typography and spacing shared by the seven pages. */
+:root {
+    --ink: #000;
+    --paper: #fff;
+    --wash: #fff1f6;
+    --tint: #f4dbfb;
+    --violet: #7826a8;
+    --display: "Bricolage Grotesque", sans-serif;
+    --title-size: clamp(4rem, 7.78vw, 8rem);
+    --bar: 5.5rem;
+    --section-radius: 2rem;
+    --frame-radius: 1.25rem;
+    --shadow-offset: .3125rem;
+    --lilac: #e7b5ff;
+    /* At 1440px wide the image corners are 6px and the column gap is 15px. */
+    --image-radius: calc(100vw / 240);
+    --project-row-gap: calc(100vw / 24);
+}
+/* Scale the same soft corners for tablet and phone screens. */
+@media (max-width: 64rem) {
+    :root {
+        --image-radius: calc(100vw / 128);
+        --project-row-gap: calc(6 * var(--image-radius));
+    }
+}
+@media (max-width: 35rem) {
+    :root { --image-radius: 2.13333vw; }
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 400 1.125rem/1.56 "DM Sans", sans-serif;
+}
+/* Keep the main gallery and page headings wide, with a limit on very large screens. */
+.wrap {
+    width: min(94%, 96.5rem);
+    margin-inline: auto;
+}
+/* Let the header and footer span the screen with matching side margins. */
+@media (min-width: 43.01rem) {
+    header > .mast, .signoff > .wrap { width: 94%; }
+}
+/* Where backgrounds change, round the top of the new section. */
+.bio, .section-panel, .invite, .story-row, .overview, .signoff {
+    border-radius: var(--section-radius) var(--section-radius) 0 0;
+}
+.section-panel, .story-row, .overview { background: var(--paper); }
+
+/* Extend the colour above into the two corners without moving the content. */
+.wash {
+    background: var(--wash);
+    box-shadow: 0 var(--section-radius) var(--wash);
+}
+.hero { box-shadow: 0 var(--section-radius) var(--lilac); }
+.case-cover { box-shadow: 0 var(--section-radius) var(--accent); }
+
+/* Inset colour panels have four visible corners. */
+.shape-key, .sequence, .assistant-view, .comparison figure {
+    border-radius: var(--section-radius);
+}
+img { display: block; width: 100%; height: auto; }
+/* Round the pictures and their frames. Keep the SL logo intact. */
+img:not(.site-logo), .cover, .case-art {
+    border-radius: var(--image-radius);
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 {
+    font: 700 2.5rem/1.2 var(--display);
+    letter-spacing: -.018em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+h1 { font-size: var(--title-size); line-height: 1.02; font-weight: 800; }
+h3 { font-size: 1.5rem; line-height: 1.33; }
+p { text-wrap: pretty; }
+/* Link text keeps its colour and weight during interaction. */
+a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Only the label is underlined. The arrow stays separate. */
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    max-width: 100%;
+    min-height: 2.75rem;
+    text-decoration: none;
+}
+/* Draw the line inside the label width so it never runs under an arrow. */
+.link-text {
+    display: block;
+    position: relative;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.link-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: .06em;
+    border-bottom: 1.5px solid currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+/* Headings have less space below the letters than ordinary links. */
+.caption .link-text::after, .more-card .link-text::after { bottom: -.1em; }
+
+/* Reveal the line for keyboard and mouse users. Keep the current page marked. */
+nav [aria-current] .link-text::after {
+    border-bottom-width: 2px;
+    transform: scaleX(1);
+}
+a:focus-visible .link-text::after,
+main:has(#all:checked) .project-card:has(:focus-visible) .link-text::after {
+    transform: scaleX(1);
+}
+@media (hover: hover) {
+    a:hover .link-text::after,
+    main:has(#all:checked) .project-card:hover .link-text::after {
+        transform: scaleX(1);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .link-text::after { transition: transform 280ms ease-out; }
+}
+
+/* Reuse the same diagonal arrow for links and recommended project titles. */
+.arrow, .more-card h3::after {
+    --drawing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' \
+        viewBox='0 0 18 18'%3E%3Cpath fill='none' stroke='black' stroke-width='2' \
+        d='M1 2H16V17 M1.7 16.3L16 2'/%3E%3C/svg%3E");
+    flex: none;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: var(--drawing) center / contain no-repeat;
+    mask: var(--drawing) center / contain no-repeat;
+}
+/* Leave room for the wider corners after rotating the same icon up and down. */
+.arrow-up, .arrow-down { font-size: .9em; margin-right: .22em; }
+.arrow-up { transform: rotate(-45deg); --step: 0 -3px; }
+.arrow-down { transform: rotate(135deg); --step: 0 3px; }
+.arrow-right { transform: rotate(45deg); --step: 3px 0; margin-inline: .15em; }
+.gallery-arrow { font-size: .8em; }
+
+/* Move each arrow in its own direction without changing its rotation. */
+@media (prefers-reduced-motion: no-preference) {
+    .arrow, .more-card h3::after { transition: translate 240ms ease-out; }
+    a:focus-visible .arrow, .more-card:focus-visible h3::after {
+        translate: var(--step, 3px -3px);
+    }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a:hover .arrow, .more-card:hover h3::after {
+        translate: var(--step, 3px -3px);
+    }
+}
+
+/* Keep the icon visible in Windows high contrast mode. */
+@media (forced-colors: active) {
+    .arrow, .more-card h3::after {
+        forced-color-adjust: none;
+        background-color: LinkText;
+    }
+}
+
+/* Keyboard users get a visible ring on light and dark backgrounds. */
+a:focus-visible, .menu-toggle summary:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px var(--paper);
+}
+
+/* Hide the skip link until it receives keyboard focus. */
+.skip { position: absolute; left: 1rem; top: -10rem; z-index: 3; }
+.skip:focus { top: 1rem; background: var(--paper); padding: .75rem; }
+.sr-only, .filters input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Each header continues the colour of its first section. */
+.about header, .projects header, .contact header { background: var(--wash); }
+.mast, nav, .signature, nav a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.mast { justify-content: space-between; min-height: var(--bar); }
+.mast a { min-height: 2.75rem; }
+/* Keep the logo link easy to tap without stretching the artwork. */
+.signature { min-width: 2.75rem; }
+.site-logo { width: 2.32rem; height: auto; }
+/* Wide screens show all four links and hide the menu switch. */
+.menu-toggle { display: none; }
+nav { gap: 2.25rem; }
+nav a { position: relative; justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
+
+/* Let the gradient continue behind the header. Use the full visible screen. */
+.index header { position: relative; z-index: 1; }
+.hero {
+    background: linear-gradient(#fff3f6, #fadcf3 52%, var(--lilac));
+    margin-top: calc(-1 * var(--bar));
+    padding-top: var(--bar);
+    overflow: hidden;
+}
+.hero-layout {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--bar));
+    min-height: calc(100dvh - var(--bar));
+}
+.intro-copy {
+    position: relative;
+    z-index: 1;
+    /* Keep the full name on the second line inside the narrower layout. */
+    width: 55%;
+    padding-block: 1.5rem 5.5rem;
+}
+/* Scale the two-line name with the screen. Short windows need room for the button too. */
+.hero h1 {
+    font-size: clamp(3.75rem, min(11.6vw, 23.5vh), 13.75rem);
+    line-height: .83;
+    max-width: 4.4em;
+    letter-spacing: -.035em;
+    margin-left: -.033em;
+}
+.role {
+    margin-top: 1.5rem;
+    font: 700 clamp(1.375rem, 2.23vw, 2.375rem)/1.25 var(--display);
+    letter-spacing: -.01em;
+    text-wrap: balance;
+}
+.city { margin-top: .5rem; font-size: 1.25rem; line-height: 1.5; }
+
+/* Main actions use a transparent, rounded outline. */
+.action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    max-width: 100%;
+    min-height: 3.25rem;
+    padding: .5rem 1.5rem;
+    border: 2px solid var(--ink);
+    border-radius: 4rem;
+    --action-ink: var(--ink);
+    color: var(--action-ink);
+    background-color: transparent;
+    background-position: right;
+    font: 500 1.125rem/1.4 "DM Sans", sans-serif;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+/* Slide the black half of the background into view from the left. */
+.action:focus-visible, .project-link:focus-visible .action {
+    --action-ink: var(--paper);
+    --fill-delay: 280ms;
+    background-position: left;
+    background-color: var(--ink);
+}
+@media (hover: hover) {
+    .action:hover {
+        --action-ink: var(--paper);
+        --fill-delay: 280ms;
+        background-position: left;
+        background-color: var(--ink);
+    }
+}
+
+/* A second layer turns only the letters over the black fill white. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    @supports (background-clip: text) {
+        /* Home cards switch colours immediately because the artwork already moves. */
+        .action:not(.home-card *) {
+            background-image:
+                linear-gradient(to right, var(--paper) 50%, var(--ink) 50%),
+                linear-gradient(to right, var(--ink) 50%, transparent 50%);
+            background-size: 200% 100%;
+            background-repeat: no-repeat;
+            background-origin: border-box;
+            background-clip: text, border-box;
+            color: transparent;
+            /* Finish with solid black to avoid a hairline at fractional zoom. */
+            transition: background-position 280ms ease-out,
+                background-color 0s var(--fill-delay, 0s);
+        }
+        /* Switch the right arrow's colour as the fill reaches it. */
+        .action .arrow-right {
+            color: var(--action-ink);
+            transition: translate 240ms ease-out, color 0s 25ms;
+        }
+        .action:hover .arrow-right, .project-link:focus-visible .arrow-right {
+            transition-delay: 0s, 185ms;
+        }
+    }
+}
+.hero .action { margin-top: 2.125rem; min-width: min(100%, 11rem); }
+
+/* The transparent portrait rests on the lower edge, beside the introduction. */
+.portrait {
+    position: absolute;
+    right: -1.5%;
+    bottom: 0;
+    height: 98%;
+    width: 57%;
+    object-fit: contain;
+    object-position: right bottom;
+    pointer-events: none;
+}
+.scroll-link {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 0;
+    z-index: 1;
+    font-size: 1rem;
+}
+
+/* Each section fills the visible screen and can grow when text is enlarged. */
+.bio, .selection, .invite, .signoff > .wrap {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+/* Keep native scrolling free between the full-height sections. */
+.bio, .invite {
+    display: flex;
+    align-items: center;
+}
+
+/* A pair of magazine-style spreads frame the projects. */
+.spread {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1rem, 1.67vw, 1.5rem);
+    padding-block: 6vh;
+}
+.spread img {
+    grid-area: 1 / 1 / 2 / 6;
+    justify-self: end;
+    width: auto;
+    max-width: 100%;
+    max-height: 74vh;
+    object-fit: contain;
+}
+.blurb { grid-area: 1 / 7 / 2 / 13; max-width: 35rem; }
+.eyebrow {
+    font: 700 1rem/1.4 "DM Sans", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .055em;
+}
+/* About and Contact share a heading style and the same reading width. */
+.headline, .selection h2 {
+    font: 800 clamp(3rem, 7.2vw, 6.5rem)/1 var(--display);
+    letter-spacing: -.045em;
+}
+.headline { margin-bottom: 1.5rem; }
+/* A project can choose its own stripe. Other headings keep the site lilac. */
+.headline span, h1 .highlight, #skills-title .highlight {
+    background: linear-gradient(transparent 67%, var(--stripe, var(--lilac)) 67% 91%, transparent 91%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.blurb p {
+    max-width: 44ch;
+    font-size: clamp(1.125rem, 1.67vw, 1.5rem);
+    line-height: 1.5;
+}
+.blurb .story-link { margin-top: 1rem; }
+
+/* Swap the two columns without covering the phone or its charm. */
+.invite .blurb { grid-column: 1 / 7; justify-self: end; }
+.invite img { grid-column: 8 / 13; justify-self: start; }
+
+/* Keep the project section centred when it fits in one screen. */
+.selection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: clamp(3rem, 9vh, 6rem);
+    padding-block: 2.5vh;
+}
+/* Align All projects with the baseline of the uppercase heading. */
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.section-heading .story-link { font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
+
+/* Reuse the same black frame and offset shadow across the site. */
+.home-card, .note, .profile-photo {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--frame-radius);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
+}
+
+/* Enlarge the card or letter without shifting nearby content. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .home-card, .letter[open], .envelope {
+        transition: transform 200ms ease-out;
+    }
+    .home-card:hover, .home-card:focus-within,
+    .letter[open]:hover, .letter[open]:focus-within,
+    .letter summary:hover .envelope, .letter summary:focus-visible .envelope {
+        transform: scale(1.03);
+    }
+}
+/* Leave space for the shadows between cards and along the outer edges. */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.22vw, 2rem);
+    padding: 0 var(--shadow-offset) var(--shadow-offset) 0;
+}
+.home-card {
+    --inset: clamp(.875rem, 1.25vw, 1.25rem);
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.125rem, 1.5vw, 1.5rem);
+    padding: var(--inset);
+}
+/* The still cover and the animation share the original square frame. */
+.card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: .5rem;
+    background: var(--wash);
+}
+
+.games-preview { background-color: #f1e5fc; }
+/* Keep the native play controls above the link that covers the card. */
+.card-media video {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.card-media video:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: -4px;
+}
+/* Line up the category and project name with the edges of the artwork. */
+.card-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+.card-caption h3 {
+    /* Keep AI Products on one line beside the project name. */
+    font: 800 clamp(1.875rem, min(2.875vw, 4.8vh), 2.6875rem)/1.05 var(--display);
+    letter-spacing: -.035em;
+}
+.card-caption p {
+    color: #514953;
+    font-size: clamp(1.125rem, 1.32vw, 1.1875rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+/* Stack the labels when the card is narrow or the reader enlarges the text. */
+@container (max-width: 18.5rem) {
+    .card-caption {
+        flex-direction: column;
+        align-items: center;
+        gap: .25rem;
+    }
+    .card-caption h3, .card-caption p { text-align: center; }
+}
+/* Match the button to the full width of the cover and align all three bottoms. */
+.home-card .action {
+    width: 100%;
+    margin-top: auto;
+    padding-inline: .75rem;
+}
+/* Extend the project link across the card. */
+.home-card .action::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--frame-radius);
+}
+
+/* With a mouse, show a still cover until the card is hovered or focused. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .card-media video { display: none; }
+    .card-media { background-position: center; background-size: cover; }
+    .games-preview {
+        background: #f1e5fc url("assets/previews/games-frames.webp") left top / 900% 800% no-repeat;
+        --frames: url("assets/previews/games-frames.webp");
+    }
+    .ai-preview {
+        background-image: url("assets/previews/ai.webp");
+        --frames: url("assets/previews/ai-frames.webp");
+    }
+    .ux-preview {
+        background-image: url("assets/previews/ux.webp");
+        --frames: url("assets/previews/ux-frames.webp");
+    }
+
+    /* Each image holds 72 frames. Show one square from the grid at a time. */
+    .home-card:hover .card-media::after,
+    .home-card:focus-within .card-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--frames);
+        background-size: 900% 800%;
+        /* Read 9 frames per row, then move down through all 8 rows in 3 seconds. */
+        animation: across 375ms steps(9, jump-none) 8, down 3s steps(8, jump-none),
+                   show-preview 3s both;
+    }
+}
+/* Return to the same still icon when the short preview ends. */
+@keyframes show-preview {
+    0%, 100% { opacity: 0; }
+    6%, 92% { opacity: 1; }
+}
+@keyframes across {
+    to { background-position-x: 100%; }
+}
+@keyframes down {
+    to { background-position-y: 100%; }
+}
+/* Leave room for the heading, labels and buttons above and below the three covers. */
+@media (min-width: 64rem) {
+    .selection { max-width: max(64rem, 258vh - 44rem); }
+}
+/* Measure the section in rem so larger text can also trigger a single column. */
+#work { container-type: inline-size; }
+@container (max-width: 45rem) {
+    .selection { max-width: 27rem; gap: 2.75rem; }
+    .selection h2 { font-size: min(10.5vw, 4rem); }
+    .section-heading .story-link { font-size: 1rem; }
+    .tiles { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+
+/* All, category filters and More Projects share the same landscape crop. */
+.cover { width: 100%; overflow: hidden; }
+.cover img, .more-preview img { aspect-ratio: 1.53; object-fit: cover; }
+
+/* The footer echoes the pink and lilac colours at the top of the page. */
+.signoff { background: linear-gradient(var(--wash), var(--lilac)); }
+/* On Home, separate the footer from the pale pink contact section. */
+.index .signoff { background: linear-gradient(var(--tint), var(--lilac)); }
+.signoff > .wrap { display: flex; flex-direction: column; }
+/* The greeting stays on the left when the envelope opens on the right. */
+.mailbox {
+    display: grid;
+    grid-template-columns: minmax(0, 51fr) minmax(0, 46fr);
+    gap: 3%;
+    align-items: center;
+    width: min(100%, 90vw, 145rem);
+    margin: auto;
+    padding-block: clamp(2rem, 5vh, 5rem);
+}
+.greeting {
+    font: 800 min(10.6vw, 20vh, 16rem)/.97 var(--display);
+    letter-spacing: -.035em;
+    word-spacing: .045em;
+    overflow-wrap: anywhere;
+}
+.mail-hint, .mail-open-hint {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin-top: clamp(1.5rem, 2.5vw, 3rem);
+    font-size: clamp(1rem, 1.5vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.4;
+    min-height: 2.25em;
+}
+.mail-hint .pixel-hand {
+    flex: none;
+    width: 3em;
+    border-radius: 0;
+}
+/* Match the instruction to the main input device. */
+.tap-hint { display: none; }
+@media (pointer: coarse) {
+    .tap-hint { display: inline; }
+    .click-hint, .mail-hint .pixel-hand { display: none; }
+}
+/* Change the hint once the reader has opened the envelope. */
+.mail-open-hint, .mailbox:has(.letter[open]) .mail-hint { display: none; }
+.mailbox:has(.letter[open]) .mail-open-hint { display: flex; }
+
+.letter { position: relative; min-width: 0; }
+.letter summary {
+    display: block;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--frame-radius);
+}
+.letter summary::-webkit-details-marker { display: none; }
+.letter summary:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+}
+
+/* Keep the silent animation inside the column. Use the still image for reduced motion. */
+.envelope {
+    display: block;
+    width: 100%;
+    height: min(29.5vw, 56vh, 46rem);
+}
+.envelope img, .envelope video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.envelope video { display: none; pointer-events: none; }
+.envelope video::-webkit-media-controls { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+    .envelope img { display: none; }
+    .envelope video { display: block; }
+}
+
+/* Move the native toggle to the top right of the open letter. */
+.mail-close, .letter[open] .read, .letter[open] .envelope { display: none; }
+.letter[open] summary {
+    position: absolute;
+    z-index: 1;
+    top: clamp(.625rem, 1vw, 1.5rem);
+    right: clamp(.625rem, 1vw, 1.5rem);
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+}
+.letter[open] .mail-close {
+    display: grid;
+    place-items: center;
+    height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pixel-hand { animation: point .85s ease-in-out infinite alternate; }
+    .letter[open] { animation: unfold 240ms ease-out; }
+}
+@keyframes point {
+    to { transform: translateX(.6em); }
+}
+@keyframes unfold {
+    from { opacity: 0; translate: 0 .875rem; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+/* Reserve space above the question for the close icon. */
+.note {
+    padding: clamp(4rem, 4.3vw, 6rem) clamp(2rem, 3.4vw, 5rem) clamp(2rem, 3.4vw, 5rem);
+    font-size: clamp(1.125rem, 1.23vw, 1.625rem);
+    overflow-wrap: anywhere;
+}
+.note p:first-child {
+    font: 700 clamp(1.5rem, 2.25vw, 3rem)/1.15 var(--display);
+    text-wrap: balance;
+    margin-bottom: 1rem;
+}
+.note a { margin-top: 1rem; }
+
+/* Let the contact links wrap without crowding the copyright or Back to top. */
+.credits, .socials {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+}
+.credits a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+}
+.credits {
+    padding-block: clamp(1.5rem, 1.7vw, 2.5rem);
+    border-top: 1px solid;
+    font-size: clamp(1rem, .95vw, 1.25rem);
+}
+
+/* Leave room between the text and the envelope when they stack. */
+@media (max-width: 54rem) {
+    .mailbox {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(3rem, 6.5vh, 4rem);
+        width: min(100%, 32rem);
+    }
+    .greeting { font-size: min(19vw, 12vh, 7rem); }
+    .mail-hint, .mail-open-hint {
+        margin-top: 1.5rem;
+        min-height: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+        text-wrap: balance;
+    }
+    .mail-hint .pixel-hand { display: none; }
+    .envelope { height: min(62vw, 32vh, 22rem); }
+    .note { padding: 3.75rem 1.5rem 1.5rem; font-size: 1rem; }
+    .socials { width: 100%; justify-content: center; order: -1; }
+}
+@media (max-width: 35rem) {
+    .credits { padding-block: 1rem; }
+    .socials { gap: .25rem 1rem; }
+}
+/* Fit the contact links and the full letter on small phones. */
+@media (max-width: 23rem) {
+    .note { padding: 3.75rem 1rem 1rem; }
+    .note p:first-child { font-size: 1.375rem; margin-bottom: .75rem; }
+    .note a { margin-top: .625rem; }
+    .socials { column-gap: .5rem; letter-spacing: -.025em; }
+}
+
+/* Line up the introduction and covers, with room for the filters below. */
+.intro { padding-block: clamp(4rem, 6.5vw, 7.5rem) clamp(4rem, 6vw, 7rem); }
+.project-heading, .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(2.5 * var(--image-radius));
+}
+.project-heading { align-items: center; }
+.project-heading p {
+    max-width: 43ch;
+    font-size: clamp(1.125rem, 1.6vw, 1.625rem);
+    line-height: 1.45;
+    text-wrap: balance;
+}
+
+/* Give each half of the sentence its own line on wide screens. */
+@media (min-width: 65rem) {
+    .project-heading p span { display: block; }
+}
+
+/* Keep the four equal pills on their own row above the covers. */
+.project-filters { container-type: inline-size; }
+.filters {
+    display: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5rem;
+    width: min(100%, 23.5rem);
+    min-inline-size: 0;
+    margin: 0;
+    padding: clamp(2rem, 3.5vw, 3.5rem) 0 0;
+    border: 0;
+}
+.filters label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border-radius: 2rem;
+    color: #55616a;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.filters input:checked + label {
+    color: var(--paper);
+    background: var(--ink);
+}
+.filters input:focus-visible + label {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+@media (hover: hover) and (min-width: 43.01rem) {
+    .filters input:not(:checked) + label:hover {
+        color: var(--ink);
+        background: var(--lilac);
+    }
+}
+@media (hover: hover) {
+    .letter[open] summary:hover {
+        color: var(--paper);
+        background: var(--ink);
+    }
+}
+
+/* All uses two equal columns. The fifth project stays in the left column. */
+.project-grid {
+    row-gap: var(--project-row-gap);
+    padding-block: clamp(2rem, 3.75vw, 3.5rem) clamp(4rem, 8vw, 8rem);
+}
+.project-card { position: relative; min-width: 0; }
+/* Only the button is a link in the category views. */
+.caption { padding-top: clamp(.75rem, 1.04vw, 1.25rem); }
+.caption h2 {
+    font-size: clamp(1.25rem, 1.53vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+}
+.discipline { color: #514953; font-size: 1rem; }
+.description { max-width: 46ch; margin-top: 1.5rem; }
+.project-link {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: clamp(1.25rem, 2vw, 2rem);
+    border-radius: 4rem;
+    text-decoration: none;
+}
+.project-link .action { gap: .75rem; }
+.gallery-arrow { display: none; }
+
+/* Without :has(), all five projects remain visible with full descriptions. */
+@supports selector(:has(*)) {
+    .filters { display: grid; }
+    /* In All, put the arrow beside the title and extend the link over the cover. */
+    main:has(#all:checked) .caption {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: .5em;
+        align-items: center;
+        font-size: clamp(1.25rem, 1.53vw, 1.625rem);
+    }
+    main:has(#all:checked) .project-link { grid-area: 1 / 2; margin: 0; }
+    main:has(#all:checked) .project-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+    main:has(#all:checked) .gallery-arrow { display: block; }
+    main:has(#all:checked) .discipline { grid-column: 1 / -1; margin-top: .375rem; }
+    main:has(#all:checked) .description,
+    main:has(#all:checked) .project-link .action,
+    main:has(#games:checked) article:not(.games),
+    main:has(#ai:checked) article:not(.ai),
+    main:has(#ux:checked) article:not(.ux) { display: none; }
+
+    /* Each filtered project spans a row and reuses the two columns from All. */
+    @media (min-width: 35.01rem) {
+        main:has(#all:not(:checked)) .project-card {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: inherit;
+            column-gap: inherit;
+            align-items: center;
+        }
+        /* Leave room between the cover and the text. */
+        main:has(#all:not(:checked)) .caption {
+            padding-top: 0;
+            padding-left: clamp(.5rem, 5vw - 1.5rem, 4rem);
+        }
+    }
+    main:has(#all:not(:checked)) .caption h2 {
+        font-size: clamp(2rem, 3.6vw, 3.375rem);
+        margin-bottom: .75rem;
+    }
+}
+
+/* Keep the text compact beside smaller covers. */
+@media (max-width: 48rem) {
+    .filters { font-size: 1rem; }
+    .caption { padding-top: .75rem; }
+    main:has(#all:not(:checked)) .caption h2 {
+        font-size: 1.75rem;
+        margin-bottom: 0;
+    }
+    .description { margin-top: .75rem; }
+}
+
+/* On phones the four labels fill the row with equal tap targets. */
+@media (max-width: 43rem) {
+    .project-heading { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
+    .filters { width: 100%; gap: 0; padding-top: 1.5rem; }
+    .filters label {
+        min-height: 3.125rem;
+        border-radius: 0;
+        box-shadow: inset 0 -1px #cdbac4;
+    }
+    .filters input:checked + label {
+        color: var(--ink);
+        background: transparent;
+        box-shadow: inset 0 -3px var(--ink);
+    }
+}
+@media (max-width: 43rem) and (hover: hover) {
+    .filters input:not(:checked) + label:hover .link-text::after {
+        transform: scaleX(1);
+    }
+}
+/* Use two columns if larger text leaves too little room for four labels. */
+@container (max-width: 17.5rem) {
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Stack the covers on phones. The project order stays unchanged. */
+@media (max-width: 35rem) {
+    .project-grid { grid-template-columns: minmax(0, 1fr); }
+    .cover img, .more-preview img { aspect-ratio: 1.5227; }
+}
+
+/* About: keep the headline, introduction and download on one left edge. */
+.profile { padding-block: clamp(4rem, 6.25vw, 7rem); }
+.profile-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 52fr) minmax(0, 40fr);
+    gap: 8%;
+    align-items: center;
+}
+.profile h1 { font-size: min(9.25vw, 9.5rem); letter-spacing: -.045em; }
+.lead {
+    max-width: 43ch;
+    margin: clamp(1.5rem, 2.5vw, 2.75rem) 0 2rem;
+    font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+    line-height: 1.48;
+}
+
+/* The picture tilts inside its column. The heart is purely decorative. */
+.profile-photo {
+    width: min(85%, 32rem);
+    justify-self: center;
+    position: relative;
+    transform: rotate(4deg);
+    padding: clamp(.625rem, 1vw, 1rem);
+}
+.profile-photo img:first-child {
+    background: linear-gradient(#f7e5fe, var(--lilac));
+}
+.profile-photo .heart-sticker {
+    position: absolute;
+    top: -6%;
+    right: -5%;
+    width: 22%;
+    transform: rotate(9deg);
+}
+
+/* Retain the date column and sticky heading for the work history. */
+.story-row { padding-block: clamp(5rem, 7.4vw, 8rem); overflow-wrap: anywhere; }
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 34fr) minmax(0, 61fr);
+    gap: 5%;
+    align-items: start;
+}
+.story-row h2 {
+    display: flex;
+    align-items: center;
+    gap: .2em;
+    font: 800 min(4.9vw, 5rem)/1 var(--display);
+    letter-spacing: -.045em;
+}
+/* The small pixel icons echo the envelope at the end of the page. */
+.story-row h2 img { flex: none; width: .9em; }
+/* Keep the section name in view beside the longer work history. */
+@media (min-width: 74.01rem) and (min-height: 30rem) {
+    .profile-grid h2 { position: sticky; top: 3rem; }
+}
+.story-row h3 {
+    font: 700 clamp(1.75rem, 2.25vw, 2.375rem)/1.15 var(--display);
+    letter-spacing: -.03em;
+    margin-bottom: .65rem;
+}
+.timeline, .degrees, .skill-groups ul { list-style: none; padding: 0; margin: 0; }
+.timeline, .degrees {
+    font-size: clamp(1.125rem, 1.33vw, 1.375rem);
+    line-height: 1.45;
+}
+
+/* The date stays next to its role, separate from the job description. */
+.timeline li {
+    display: grid;
+    grid-template-columns: minmax(0, 32fr) minmax(0, 62fr);
+    gap: 6%;
+    align-items: baseline;
+}
+.timeline li + li {
+    margin-top: clamp(2rem, 2.85vw, 3rem);
+    padding-top: clamp(2rem, 2.85vw, 3rem);
+    border-top: 1px solid #0003;
+}
+.dates {
+    font-size: clamp(1.125rem, 1.5vw, 1.5625rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.dates time, .dates .present { display: inline-block; }
+.present { background: linear-gradient(transparent 64%, var(--lilac) 64% 88%, transparent 88%); }
+
+/* Read the two degrees side by side, with dates above school names. */
+.degrees {
+    display: grid;
+    gap: clamp(1.5rem, 2.25vw, 2.25rem);
+    margin-top: clamp(2.75rem, 4.5vw, 5rem);
+}
+/* Keep a full degree together when the type grows. */
+.degrees { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.degrees li { padding-top: 1.625rem; border-top: 1px solid var(--ink); }
+.degrees .dates { margin-bottom: 1.25rem; }
+.degrees h3 { font-size: clamp(1.75rem, 2.65vw, 2.75rem); }
+.degrees h3 + p { max-width: 44ch; }
+
+/* Give the work history the full width on tablets. */
+@media (max-width: 74rem) {
+    .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+    .story-row h2 { font-size: min(8vw, 5rem); }
+}
+@media (max-width: 56rem) {
+    .degrees .dates { font-size: 1rem; }
+}
+
+/* On phones the portrait follows the CV, then each entry gets its own row. */
+@media (max-width: 46rem) {
+    .profile, .story-row { padding-block: clamp(3rem, 11vw, 5rem); }
+    .profile-intro, .timeline li, .degrees { grid-template-columns: minmax(0, 1fr); }
+    .profile-intro { gap: 3rem; }
+    .profile-grid { gap: 2.25rem; }
+    .profile h1 { font-size: min(17vw, 6rem); }
+    .lead { font-size: 1.25rem; margin-bottom: 1.5rem; }
+    .profile-photo { width: min(78%, 22rem); }
+    .timeline li { gap: .625rem; }
+    .timeline li + li { margin-top: 1.75rem; padding-top: 1.75rem; }
+    .dates { font-size: 1rem; }
+    .story-row h2 { font-size: min(13vw, 4.5rem); }
+    .story-row h3 { margin-bottom: .5rem; }
+    .story-row .wrap { container-type: inline-size; }
+    .degrees { margin-top: 2.25rem; gap: 1.75rem; }
+    .degrees li { padding-top: 1.5rem; }
+    .degrees .dates { margin-bottom: .625rem; }
+}
+/* When large text leaves little space, fit long names to the content width. */
+@container (max-width: 15rem) {
+    .story-row h2 { font-size: 15cqw; }
+    .story-row h3 { font-size: 13cqw; }
+    .timeline { font-size: 1rem; }
+}
+
+/* Each skill illustration straddles the top edge of its card. */
+#skills { padding-block: clamp(5rem, 10vw, 11rem); }
+#skills .wrap { container-type: inline-size; }
+#skills-title {
+    justify-content: center;
+    font-size: clamp(3rem, 4.9vw, 5rem);
+}
+.skills-intro {
+    margin: clamp(1.25rem, 1.7vw, 1.75rem) auto 0;
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+    color: #474250;
+}
+.skill-groups {
+    --icon-size: clamp(6rem, 9vw, 10rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(2rem + var(--icon-size) / 2) clamp(1rem, 1.6vw, 1.75rem);
+    margin-top: calc(clamp(3rem, 4.5vw, 5rem) + var(--icon-size) / 2);
+}
+.skill-groups > div {
+    border-radius: var(--frame-radius);
+    text-align: center;
+    padding: 0 6% clamp(2.75rem, 3.6vw, 4rem);
+    background: #f0e2ff;
+}
+.skill-groups > div:nth-child(2) { background: #ffdeec; }
+.skill-groups > div:last-child { background: #e7e6ff; }
+.skill-groups img {
+    width: min(100%, var(--icon-size));
+    height: var(--icon-size);
+    object-fit: contain;
+    margin: calc(var(--icon-size) / -2) auto .875rem;
+}
+.skill-groups h3 {
+    font-size: clamp(2rem, 2.7vw, 2.875rem);
+    letter-spacing: -.034em;
+    line-height: 1.1;
+    margin: 0 0 1.125rem;
+}
+/* Keep each skill together when the list wraps onto a new line. */
+.skill-groups ul {
+    font-size: clamp(1rem, 1.26vw, 1.25rem);
+    line-height: 1.55;
+    margin: 0 auto;
+    max-width: 32ch;
+    text-wrap: balance;
+}
+.skill-groups > div:last-child ul { max-width: 23ch; }
+.skill-groups li { display: inline-block; max-width: 100%; }
+.skill-groups li:not(:last-child)::after { content: ","; }
+
+/* Give each group its own row on narrow screens or with enlarged text. */
+@container (max-width: 45rem) {
+    #skills-title { font-size: min(14cqw, 4.5rem); }
+    .skill-groups { grid-template-columns: minmax(0, 1fr); }
+    .skill-groups h3 { font-size: min(11cqw, 2rem); margin-bottom: .875rem; }
+    .skill-groups > div { padding-bottom: 2rem; }
+    .skill-groups img { margin-bottom: .5rem; }
+}
+
+/* Contact brings the shared letter and all three links into one screen. */
+.contact .signoff { border-radius: 0; }
+.contact .signoff > .wrap {
+    min-height: calc(100vh - var(--bar));
+    min-height: calc(100dvh - var(--bar));
+}
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 50fr) minmax(0, 44fr);
+    gap: 6%;
+    align-items: center;
+    width: min(100%, 96.5rem);
+    margin: auto;
+    padding-block: clamp(3rem, 7vh, 7rem);
+}
+.contact-copy h1 {
+    font-size: min(10.2vw, 10.5rem);
+    line-height: 1;
+    letter-spacing: -.05em;
+}
+.contact-copy p {
+    max-width: 32ch;
+    margin: clamp(1.5rem, 2.3vw, 2.5rem) 0 clamp(2rem, 3vw, 3.5rem);
+    font-size: clamp(1.25rem, 1.75vw, 1.875rem);
+    line-height: 1.42;
+    text-wrap: balance;
+}
+/* Leave space for touch and align the three labels beside equal-width icons. */
+.contact-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: clamp(.5rem, .9vw, 1rem);
+    font-style: normal;
+    font-size: clamp(1.375rem, 1.9vw, 2.125rem);
+    line-height: 1.4;
+    letter-spacing: -.018em;
+}
+.contact-links .text-link { gap: .625em; }
+.contact-links svg { width: 1em; height: 1em; flex: none; fill: currentColor; }
+
+/* The caption is part of the envelope control. It disappears on opening. */
+.contact .read {
+    margin: .625rem auto 0;
+    font-size: clamp(1rem, 1.3vw, 1.375rem);
+    font-weight: 500;
+}
+.contact summary:focus-visible .read::after { transform: scaleX(1); }
+@media (hover: hover) {
+    .contact summary:hover .read::after { transform: scaleX(1); }
+}
+@media (max-width: 54rem) {
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(2.5rem, 6vh, 4rem);
+        max-width: 34rem;
+        padding-block: 2.5rem;
+    }
+    .contact-copy h1 { font-size: min(20vw, 7.75rem); }
+    .contact-copy p { margin: 1.25rem 0; }
+    .contact-links { font-size: clamp(1.25rem, 5.75vw, 1.75rem); }
+    .contact .envelope { height: min(55vw, 27vh, 19rem); }
+    .contact .read { margin-top: .5rem; }
+}
+@media (max-width: 35rem) {
+    .contact-layout { padding-block: 1.75rem; gap: 2rem; }
+    .contact .envelope { height: min(53vw, 24vh); }
+    .contact .credits { gap: .5rem; }
+}
+
+/* On a narrow screen, keep the text readable and let the images move below it. */
+@media (max-width: 53.99rem) {
+    body { font-size: 1rem; line-height: 1.5; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.375rem; }
+    .intro { padding-block: clamp(3rem, 8vw, 4rem); }
+    .city { font-size: 1.0625rem; }
+    .action { font-size: 1rem; min-height: 3rem; }
+    .hero .action { margin-top: 1.5rem; min-width: min(100%, 9.875rem); }
+    nav { gap: 1.25rem; }
+}
+@media (max-width: 43rem) {
+    :root { --bar: 4.5rem; }
+    .wrap { width: calc(100% - 2 * clamp(1rem,5.13vw,1.25rem)); }
+    /* Keep the logo and toggle aligned. Open the menu on the next row. */
+    .mast {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: var(--bar);
+    }
+    .signature { justify-self: start; }
+    .site-logo { width: 2.1rem; }
+    .menu-toggle { display: block; }
+    .menu-toggle summary {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        list-style: none;
+        cursor: pointer;
+    }
+    .menu-toggle summary::-webkit-details-marker { display: none; }
+
+    /* Three lines become a close icon when the menu opens. */
+    .menu-icon, .menu-icon::before, .menu-icon::after {
+        display: block;
+        width: 1.625rem;
+        height: 2px;
+        background: currentColor;
+    }
+    .menu-icon { position: relative; }
+    .menu-icon::before, .menu-icon::after { content: ""; position: absolute; }
+    .menu-icon::before { transform: translateY(-.4375rem); }
+    .menu-icon::after { transform: translateY(.4375rem); }
+    .menu-toggle[open] .menu-icon { background: transparent; }
+    .menu-toggle[open] .menu-icon::before { transform: rotate(45deg); }
+    .menu-toggle[open] .menu-icon::after { transform: rotate(-45deg); }
+
+    /* The closed menu keeps its links out of the keyboard tab order. */
+    .menu-toggle:not([open]) + nav { display: none; }
+    .index header:has(.menu-toggle[open]) { background: #fff3f6; }
+    nav {
+        grid-column: 1 / -1;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-block: .5rem 1rem;
+        border-top: 1px solid currentColor;
+    }
+    nav a { justify-content: flex-start; min-height: 3rem; font-size: 1.25rem; }
+    @media (forced-colors: active) {
+        .menu-icon { forced-color-adjust: none; color: ButtonText; }
+    }
+}
+/* Keep the face and the role apart on small laptops. */
+@media (max-width: 72rem) {
+    .intro-copy { width: 44%; }
+    .hero h1 { font-size: clamp(3.75rem, min(10vw, 19vh), 7.2rem); }
+    .portrait { width: 59%; right: -3%; }
+}
+/* A tall screen has room for the portrait below the name. */
+@media (max-width: 43rem), (max-aspect-ratio: 4/5) {
+    .intro-copy { width: 100%; padding-block: clamp(1.25rem, 5vh, 4rem) 0; }
+    .hero h1 { font-size: clamp(3.5rem, 21vw, 8rem); line-height: .89; }
+    .role { line-height: 1.36; margin-top: 1.125rem; }
+    .portrait {
+        position: static;
+        flex: 1 0 0;
+        /* Keep the cutout clear of both rounded corners below it. */
+        width: calc(100vw - 2 * var(--section-radius));
+        height: 0;
+        min-height: min(50vw, 18rem);
+        object-fit: contain;
+        object-position: center bottom;
+        align-self: center;
+        margin-top: 1.5rem;
+    }
+    .scroll-link { display: none; }
+}
+/* Stack the portrait spreads on narrow screens. */
+@media (max-width: 53.99rem) and (min-height: 44.01rem), (max-width: 34.99rem) {
+    .spread {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4vh;
+        padding-block: 4vh;
+        max-width: 34rem;
+    }
+    .spread img, .blurb, .invite .blurb { grid-area: auto; }
+    .spread img { max-width: 88%; max-height: 46vh; justify-self: start; }
+    .invite img { justify-self: end; }
+    .invite .blurb { justify-self: start; }
+    .headline { font-size: min(15vw, 5.25rem); margin-bottom: 1rem; }
+    .blurb p { font-size: clamp(1rem, 4.62vw, 1.25rem); }
+}
+/* Leave more room for text and the letter on shorter phones. */
+@media (max-width: 34.99rem) and (max-height: 44rem) {
+    .spread img { max-height: 39vh; }
+    .mailbox { padding-block: 1.25rem; }
+    .credits { padding-block: .5rem; }
+}
+@media (max-width: 23rem) and (max-height: 38rem) {
+    .intro-copy { padding-top: 1.25rem; }
+    .role { font-size: 1.25rem; }
+    .portrait { margin-top: 1rem; }
+}
+/* Reduce the greeting on landscape phones to leave room for the button. */
+@media (min-width: 35rem) and (max-height: 35rem) {
+    .index { --bar: 4rem; }
+    .intro-copy { width: 51%; padding-block: .625rem 1rem; }
+    .hero h1 { font-size: clamp(2.25rem, min(10.5vw, 12vh), 4rem); }
+    .role { margin-top: .65rem; font-size: 1.25rem; }
+    .city { margin-top: .25rem; font-size: 1rem; }
+    .hero .action { margin-top: .75rem; min-height: 2.75rem; }
+    .portrait {
+        position: absolute;
+        right: -3%;
+        width: 52%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+        object-position: right bottom;
+    }
+    .scroll-link { display: none; }
+}
+/* Short, wide screens have room for pictures beside the text. */
+@media (min-width: 35rem) and (max-height: 44rem) {
+    .spread, .selection { padding-block: 3vh; }
+    .spread { column-gap: 1.67vw; }
+    .spread img { max-height: 84vh; }
+    .blurb p { font-size: 1rem; }
+    .headline { margin-bottom: .5rem; }
+    .blurb { overflow-wrap: anywhere; }
+    .blurb .story-link { margin-top: .5rem; }
+    .mailbox { padding-block: 1.5rem; }
+    .note p:first-child { font-size: 1.5rem; }
+    .credits { padding-block: .5rem; gap: .125rem .5rem; }
+    .socials { gap: .5rem; }
+}
+@media (forced-colors: active) {
+    .filters input:checked + label { outline: 2px solid Highlight; }
+}
+
+/* Select a game by its URL. Simple browsers can read all three in order. */
+/* Reserve enough room for a wrapped navigation bar at large text sizes. */
+.game-story { scroll-margin-top: max(100vh, 18rem); }
+/* The URL focuses an entire article. Only links and controls need a focus ring. */
+.game-story:focus { outline: none; }
+.case-games .for-publishing, .case-games .for-work { display: none; }
+@supports selector(:has(*)) {
+    /* Start with Summon Shapes. A link to a different project switches stories. */
+    .game-story:not(#summon):not(:target),
+    .case-games:has(#publishing:target, #work-space:target) #summon,
+    .case-games:has(#publishing:target, #work-space:target) .for-summon {
+        display: none;
+    }
+
+    /* Skip and return links must keep the selected project open. */
+    .case-games:has(#publishing:target) .for-publishing,
+    .case-games:has(#work-space:target) .for-work { display: inline-flex; }
+    .case-games:has(#publishing:target) { --accent: #d7edf4; }
+    .case-games:has(#work-space:target) { --accent: #ffe1d1; }
+}
+
+/* A shared layout gives each story its own cover colour. */
+.case-games { --accent: #e8ddff; }
+.case-ai { --accent: #ffdfed; }
+.case-ux { --accent: #d6f4ef; }
+.case header, .case-cover { background: var(--accent); }
+.case main { overflow-wrap: anywhere; }
+/* Anchor each cover near the bottom of the first screen. */
+.case-grid {
+    display: grid;
+    grid-template-columns: 44% 52%;
+    column-gap: 4%;
+    row-gap: clamp(1.5rem, 4vh, 3rem);
+    align-content: end;
+    min-height: calc(100vh - var(--bar));
+    min-height: calc(100dvh - var(--bar));
+    padding-block: 2rem max(4rem, 9vh);
+}
+/* Align the category with the top of the cover and the title with the bottom. */
+.case-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2rem, 7vh, 5rem);
+}
+.case-category { font: 700 clamp(1.25rem, 2vw, 2rem)/1.2 var(--display); }
+@media (min-width: 54rem) {
+    /* Remove the font's extra space above the capital letters. */
+    .case-category { text-box: trim-start cap alphabetic; }
+}
+
+/* Match the title stripe to each cover without changing the other headings. */
+#summon-name { --stripe: #c3a1ff; }
+#publishing-name { --stripe: #8fcbea; }
+#work-space-name { --stripe: #ffae77; }
+.case-ai .case-name { --stripe: #ff9fc7; }
+.case-ux .case-name { --stripe: #80dbce; }
+.case h1 {
+    font-size: min(9.3vw, 9.375rem);
+    line-height: .94;
+    letter-spacing: -.045em;
+    margin-left: -.035em;
+}
+.case h1 span { display: block; width: fit-content; }
+.case-ai h1, .case-ux h1 { font-size: min(11.7vw, 11.75rem); }
+
+/* These are static studio mockups made with the original artwork and screens. */
+.case-art {
+    align-self: end;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    max-height: max(30vw, 70vh);
+}
+.case-art img { height: 100%; object-fit: cover; }
+.case-games .case-art { max-height: max(min(31vw, 33rem), 59vh); }
+#publishing-name { font-size: min(8.45vw, 8.5rem); }
+#publishing-name .series {
+    font-size: .48em;
+    line-height: 1.15;
+    margin-bottom: .2em;
+    letter-spacing: -.025em;
+}
+/* Balance the space above and below the game cover on larger screens. */
+@media (min-width: 54rem) {
+    .case-games .case-grid { align-content: center; }
+}
+/* On tall tablets, avoid a large empty space above a two-column cover. */
+@media (min-width: 54rem) and (max-aspect-ratio: 5/4) {
+    .case-grid { min-height: auto; padding-top: 10vh; }
+}
+
+/* The overview starts on a white page with rounded top corners. */
+.overview {
+    position: relative;
+    margin-top: -4vh;
+    padding-top: clamp(3rem, 8vw, 8rem);
+}
+.overview .wrap, .chapter-copy { max-width: 69rem; margin-inline: auto; }
+.overview h2 {
+    max-width: 20ch;
+    margin-block: 1.5rem 3rem;
+    font-size: clamp(2.5rem, 5.4vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -.035em;
+}
+.brief, .chapter-copy {
+    display: grid;
+    grid-template-columns: 58% 32%;
+    justify-content: space-between;
+    row-gap: 1.5rem;
+}
+.brief p, .chapter-copy p {
+    font-size: clamp(1.125rem, 1.55vw, 1.375rem);
+    line-height: 1.55;
+}
+.brief .source-note { font-size: 1rem; margin-top: 1.25rem; }
+.brief .action { margin-top: 1.75rem; }
+.brief dl { margin: 0; border-left: 1px solid; padding-left: 2.5rem; }
+.brief dt { font-weight: 700; }
+.brief dd { margin: .25rem 0 0; }
+.brief dt:not(:first-child) { margin-top: 1.25rem; }
+
+/* A short heading and a paragraph introduce each design decision. */
+.chapter { margin-block: clamp(5rem, 12vw, 12rem); }
+.chapter-copy { grid-template-columns: 38% 55%; }
+.chapter h2 { font-size: clamp(2.25rem, 3.85vw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; }
+.chapter figure { margin: 0; }
+.chapter figcaption { font-size: 1rem; margin-top: 1rem; }
+.chapter .chapter-copy + * { margin-top: clamp(1.5rem, 4vw, 4rem); }
+.image-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+/* Display the game symbols on a dark background with text labels. */
+.shape-key {
+    margin: 0;
+    padding: clamp(2rem, 6vw, 6rem) 4%;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    background: #100f28;
+    color: var(--paper);
+    text-align: center;
+}
+.shape-key img { width: 4.25rem; height: 4.25rem; object-fit: contain; margin: 0 auto 1.5rem; }
+.shape-key h3 { margin-bottom: .5rem; }
+.case-games .image-pair img { background: #100f28; }
+
+/* Three short stages explain the launch and the room's controls. */
+.sequence {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin: 0;
+    padding: clamp(2rem, 5vw, 5rem);
+    list-style: none;
+    background: var(--accent);
+}
+.sequence li { border-top: 1px solid; padding-top: 1.5rem; }
+.sequence h3 { font-size: clamp(1.5rem, 2.25vw, 2rem); margin-bottom: .75rem; }
+.chapter-copy a { margin-top: 1rem; }
+
+/* Pair the vertical assistant screenshot with its design decisions. */
+.assistant-view {
+    display: grid;
+    grid-template-columns: 38% 50%;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--wash);
+    padding: clamp(1.5rem, 6vw, 6rem);
+    gap: 1.5rem;
+}
+.assistant-view figure { width: min(100%, 23rem); margin-inline: auto; }
+.assistant-view h3 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); margin-bottom: 1rem; }
+.assistant-view p + h3 { margin-top: 2rem; }
+
+/* Keep the artwork, its detail views and any captions in the same order. */
+.route-board, .analytics-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.375rem, .65vw, .75rem);
+    border-radius: var(--frame-radius);
+    overflow: hidden;
+}
+.route-detail, .dashboard-stage, .chart-stage, .post-stage {
+    display: grid;
+    place-items: center;
+    padding: 8%;
+}
+.route-board .in-hand {
+    grid-area: 1 / 2 / 3 / 3;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+}
+.route-detail { background: #c3d8fc; }
+.route-detail + .route-detail { background: #71d6c9; }
+.route-detail img, .analytics-board img, .report-pair img, .assistant-view img {
+    border-radius: var(--frame-radius);
+    box-shadow: 0 1.25rem 3rem -1.25rem #10235052;
+}
+.route-detail img { border-radius: 5% / 11%; }
+
+/* Present the dashboard alongside the exact chart and list the team reads. */
+.analytics-board { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
+.dashboard-stage {
+    grid-row: span 2;
+    padding: 6%;
+    background: linear-gradient(125deg, #ffdfec, #f3a8c5);
+}
+.dashboard-stage img {
+    border: clamp(.375rem, .8vw, .875rem) solid #171619;
+    box-shadow: 0 2px 0 #9e959a, 0 2.25rem 3rem -1.25rem #51102f6b;
+}
+.chart-stage { background: #f660a1; }
+.post-stage { background: #231a25; }
+.chart-stage img, .post-stage img { border-radius: var(--image-radius); }
+.post-stage img { aspect-ratio: 1.36; object-fit: cover; object-position: top; }
+.report-pair, .play-pair { align-items: start; }
+.report-pair img { border: 1px solid #c3cacf; border-radius: var(--image-radius); }
+.report-pair figure + figure { padding-top: 7%; }
+.assistant-view img { box-shadow: 0 1rem 2.5rem #56213c21; }
+
+/* Put the two report forms on matching panels so readers can compare them. */
+.comparison figure {
+    display: grid;
+    justify-items: center;
+    align-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 4vw, 4rem) 1rem 1.75rem;
+    background: #e5edf5;
+}
+.comparison figure + figure { background: var(--accent); }
+.comparison img {
+    width: auto;
+    max-width: 100%;
+    max-height: min(48vw, 40rem);
+    border-radius: 7% / 3.25%;
+    box-shadow: 0 1.25rem 3rem -1.25rem #08274e59;
+}
+.comparison figcaption { text-align: center; }
+
+/* Four screens follow a rising and falling transit line in reading order. */
+.report-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 3.5%;
+    padding: 5% 6% 6%;
+    border-radius: var(--frame-radius);
+    background: #5659bc url("assets/studio/transit.svg") center / cover no-repeat;
+}
+.report-steps img {
+    border-radius: 9% / 4%;
+    box-shadow: 0 1.5rem 2.5rem -1rem #1e195a73;
+}
+.report-steps img:nth-child(2) { margin-top: 16%; }
+.report-steps img:nth-child(3) { margin-top: 32%; }
+.report-steps img:nth-child(4) { margin-top: 48%; }
+
+/* The crop removes the desktop window bar and preserves the game interface. */
+.play-pair img { aspect-ratio: 16 / 9; object-fit: cover; object-position: bottom; }
+.play-pair figcaption { max-width: 62ch; }
+
+/* Direct attention to different objects in the same game screenshot. */
+.room li { min-width: 0; padding-top: 0; border: 0; }
+.room-detail {
+    aspect-ratio: 1.55;
+    margin-bottom: 1.25rem;
+    border-radius: var(--image-radius);
+    background: url("assets/studio/daily-tasks.webp") no-repeat;
+}
+.desk { background-size: 342%; background-position: 68% 80%; }
+.cupboard { background-size: 300%; background-position: 6% 79%; }
+.phone {
+    background-image: url("assets/studio/messages.webp");
+    background-size: 330%;
+    background-position: 49.8% 12%;
+}
+
+/* One shared baseline makes the account figures easy to compare. */
+.channel-stats {
+    max-width: 69rem;
+    margin-top: clamp(3.5rem, 6vw, 6rem);
+    padding: clamp(1.5rem, 4vw, 3.75rem);
+    background: #edf7fa;
+    border-radius: var(--frame-radius);
+}
+.channel-title {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+.channel-title a { display: block; flex: none; width: clamp(2rem, 3vw, 2.5rem); }
+.channel-title h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -.03em;
+}
+.channel-title time {
+    margin-left: auto;
+    color: #425762;
+    font-size: 1rem;
+}
+.channel-stats dl {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr .65fr;
+    gap: 1rem;
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+}
+.channel-stats dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: .625rem;
+}
+.channel-stats dt { font-size: clamp(1.125rem, 1.55vw, 1.375rem); }
+.channel-stats dd {
+    margin: 0;
+    font: 700 min(7vw, 5.5rem)/1 var(--display);
+    letter-spacing: -.035em;
+}
+@media (max-width: 43rem) {
+    .channel-title { flex-wrap: wrap; gap: .5rem; }
+    .channel-title time { width: 100%; font-size: .9375rem; }
+    .channel-stats dl { grid-template-columns: 1fr; }
+    .channel-stats dl div { flex-direction: row; align-items: center; justify-content: space-between; }
+    .channel-stats dd { font-size: min(8.5vw, 2.5rem); }
+}
+
+/* The local film retains the full frame and native playback controls. */
+.chapter .event-film { max-width: 60rem; margin-inline: auto; }
+.event-film video, .recap-still img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--image-radius);
+}
+.event-film figcaption { text-align: right; }
+.recap-still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .event-film video { display: none; }
+    .recap-still { display: block; }
+}
+
+/* Align metrics across the selected videos. */
+.chapter .video-review {
+    padding: clamp(1.25rem, 5vw, 5rem);
+    background: var(--accent);
+    border-radius: var(--section-radius);
+}
+.video-review figcaption { margin: 0 0 clamp(2rem, 4vw, 4rem); }
+.video-review h3 {
+    margin-block: 1rem;
+    font-size: clamp(1.875rem, 3.25vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+}
+.video-row {
+    display: grid;
+    grid-template-columns: 48% 48%;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid;
+    padding-block: clamp(1.5rem, 2.75vw, 3rem);
+}
+.video-row:last-child { padding-bottom: 0; }
+.video-row a { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); }
+.video-row img { width: min(37%, 14rem); aspect-ratio: 16 / 9; object-fit: cover; }
+.video-row .text-link {
+    font: 700 clamp(1.25rem, 2vw, 2rem)/1.2 var(--display);
+    letter-spacing: -.02em;
+    gap: .4em;
+}
+.video-row .arrow { font-size: .78em; }
+.video-row time { display: block; font-size: 1rem; font-weight: 400; }
+.video-row dl {
+    display: grid;
+    grid-template-columns: 1.25fr 1.1fr .9fr;
+    margin: 0;
+}
+.video-row dd {
+    margin: .25rem 0 0;
+    font: 700 clamp(1.75rem, 3.25vw, 3.5rem)/1.1 var(--display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.025em;
+}
+@media (max-width: 53.99rem) {
+    .video-row { grid-template-columns: 1fr; gap: 1.25rem; }
+    .video-row dd { font-size: clamp(1.25rem, 6.25vw, 2.5rem); }
+    .video-row dt { font-size: 1rem; }
+}
+@media (max-width: 43rem) {
+    .video-row img { width: 30%; }
+    .video-row .text-link { font-size: 1.125rem; }
+    .video-review .eyebrow { font-size: .875rem; text-wrap: balance; }
+    .video-review time { white-space: nowrap; }
+}
+
+@media (max-width: 53.99rem) {
+    .report-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 6%;
+        padding: 7%;
+    }
+    .report-steps img:nth-child(3) { margin-top: 0; }
+    .report-steps img:nth-child(4) { margin-top: 16%; }
+    .report-pair figure + figure { padding-top: 0; }
+    .analytics-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-stage { grid-area: 1 / 1 / 2 / 3; }
+}
+@media (max-width: 36rem) {
+    .route-board, .analytics-board { grid-template-columns: minmax(0, 1fr); }
+    .route-board .in-hand, .dashboard-stage { grid-area: 1 / 1; }
+    .route-board .in-hand { height: auto; }
+    .post-stage img { aspect-ratio: auto; }
+    .report-steps { gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+    .report-steps img:nth-child(n) { width: min(88%, 20rem); margin: 0 auto; }
+}
+
+/* End each case with three other projects. Each card has one keyboard stop. */
+.more-projects .wrap {
+    border-top: 1px solid var(--ink);
+    padding-block: clamp(2.25rem, 4.5vw, 4.5rem) clamp(4.5rem, 8vw, 8rem);
+}
+.more-projects h2 {
+    font-size: clamp(2rem, 6vw, 5.5rem);
+    margin-bottom: clamp(1.75rem, 3.5vw, 3.5rem);
+}
+.more-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 1.4vw, 1.5rem);
+}
+.more-card {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 400;
+}
+.more-preview {
+    border-radius: var(--image-radius);
+    overflow: hidden;
+}
+/* Keep the arrow at the right edge, separate from the title underline. */
+.more-card h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5em;
+    margin-block: clamp(.875rem, 1.1vw, 1.25rem) .25rem;
+    font-size: clamp(1.25rem, 1.8vw, 1.875rem);
+    line-height: 1.2;
+}
+
+.more-card h3::after {
+    content: "";
+    font-size: .8em;
+}
+
+/* Keep the arrow inside the card as it travels up and to the right. */
+.gallery-arrow, .more-card h3::after { margin-right: 3px; }
+
+/* Zoom the project covers without resizing the frames. */
+@media (prefers-reduced-motion: no-preference) {
+    .cover img, .more-preview img {
+        transition: transform 420ms cubic-bezier(.22, .61, .36, 1);
+    }
+    .more-card:focus-visible img,
+    main:has(#all:checked) .project-card:has(:focus-visible) .cover img {
+        transform: scale(1.025);
+    }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .more-card:hover img,
+    main:has(#all:checked) .project-card:hover .cover img {
+        transform: scale(1.025);
+    }
+}
+/* Stack the links on narrow screens so each cover stays large enough to see. */
+@media (max-width: 47.99rem) {
+    .more-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .more-projects h2 { font-size: clamp(1.5rem, 8.5vw, 3rem); }
+}
+
+/* Move the overview, captions and artwork into reading order on phones. */
+@media (max-width: 53.99rem) {
+    /* Stack the two parts of the cover, with the artwork closest to the bottom. */
+    .case-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(1.5rem, 5vh, 3rem);
+        min-height: min(calc(100dvh - var(--bar)), 196vw);
+        padding-block: 2rem max(3.75rem, 9vh);
+    }
+    .case-name { gap: 1.25rem; }
+    .case h1 { font-size: clamp(1.5rem, 18.5vw, 6.5rem); }
+    .case-ai h1, .case-ux h1 { font-size: clamp(1.5rem, 23vw, 7rem); }
+    .case-art, .case-games .case-art { max-height: none; }
+    #publishing-name { font-size: clamp(1.5rem, 17.5vw, 5.5rem); }
+    .brief, .chapter-copy, .image-pair, .shape-key, .sequence, .assistant-view {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .brief dl { padding-left: 1.25rem; }
+    .overview h2 { margin-block: 1rem 2rem; }
+    .comparison img { width: 100%; max-width: 18rem; max-height: none; }
+    .comparison figure { padding: 1.5rem 1rem; }
+}
+/* On tablets, let short names fit on one line above a centred preview. */
+@media (min-width: 35rem) and (max-width: 53.99rem) {
+    .case-art { width: min(100%, 40rem); justify-self: center; }
+    .case h1 span.highlight { display: inline; }
+}
