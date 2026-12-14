@@ -110,7 +110,7 @@ h1, h2, h3 {
 }
 h1 { font-size: var(--title-size); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
 h3 { font-size: var(--subheading-size); line-height: 1.33; }
-p { text-wrap: pretty; }
+p, .case-category { text-wrap: pretty; }
 
 /* 02  Animation keyframes, enabled on desktop in section 20 */
 /* Fade in the main content once when a page opens. */
