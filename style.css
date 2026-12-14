@@ -12,15 +12,17 @@
     font-display: swap;
 }
 
+/* Respect larger browser text settings. One rem is at least 16px. */
 :root {
+    font-size: max(100%, 16px);
     --ink: #000;
     --paper: #fff;
     --soft-pink: #fff1f6;
     --light-lilac: #f4dbfb;
     --heading-font: "Bricolage Grotesque", sans-serif;
-    /* Page titles share one size. The home hero scales separately with its portrait. */
-    --title-size: min(17.5vw, clamp(4.5rem, 7.78vw, 8rem));
-    --section-title-size: min(10vw, clamp(3rem, 4.9vw, 5rem));
+    /* Page titles, major sections, chapters, subheadings and compact cards. */
+    --title-size: clamp(2.75rem, 17.5vw, clamp(4.5rem, 7.78vw, 8rem));
+    --section-title-size: clamp(2rem, 10vw, clamp(3rem, 4.9vw, 5rem));
     --chapter-title-size: clamp(1.75rem, 3.6vw, 3.375rem);
     --subheading-size: clamp(1.5rem, 2.25vw, 2.375rem);
     --card-title-size: clamp(1.25rem, 1.53vw, 1.625rem);
@@ -36,13 +38,20 @@
     --content-gap: clamp(1.5rem, 4vw, 4rem);
     --intro-gap: clamp(1.5rem, 2.5vw, 2.75rem);
     --filter-space: clamp(2rem, 3.5vw, 3.5rem);
-    --home-title-size: clamp(3rem, 7.2vw, 6.5rem);
     --section-radius: 2rem;
     --frame-radius: 1.25rem;
     --shadow-offset: .3125rem;
     --lilac: #e7b5ff;
     --image-radius: calc(100vw / 240);
     --project-row-gap: calc(100vw / 24);
+}
+/* Two-column covers leave 44% of the width for the title. Keep the same
+   page and section scale on the other inner pages at this width. */
+@media (min-width: 54rem), (min-width: 35rem) and (orientation: landscape) {
+    :root {
+        --title-size: clamp(2.75rem, 7.78vw, 8rem);
+        --section-title-size: min(.8 * var(--title-size), clamp(3rem, 4.9vw, 5rem));
+    }
 }
 /* Use the visible viewport height as mobile browser controls appear and disappear. */
 @supports (height: 100dvh) {
@@ -94,13 +103,13 @@ img:not(.site-logo), .project-cover, .case-image,
 }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 {
-    font: 700 2.5rem/1.2 var(--heading-font);
+    font: 700 var(--section-title-size)/1.2 var(--heading-font);
     letter-spacing: -.018em;
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
 h1 { font-size: var(--title-size); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
-h3 { font-size: 1.5rem; line-height: 1.33; }
+h3 { font-size: var(--subheading-size); line-height: 1.33; }
 p { text-wrap: pretty; }
 
 /* 02  Animation keyframes, enabled on desktop in section 20 */
@@ -111,9 +120,9 @@ p { text-wrap: pretty; }
 
 /* Sections stay fully visible in the reading area and fade slightly near the screen edges. */
 @keyframes section-pass {
-    from { opacity: .5; translate: 0 .75rem; }
+    from { opacity: .85; translate: 0 .75rem; }
     entry-crossing 16%, exit-crossing 84% { opacity: 1; translate: none; }
-    to { opacity: .5; translate: 0 -.75rem; }
+    to { opacity: .85; translate: 0 -.75rem; }
 }
 
 /* Fade the animated layer in and out over the original card image. */
@@ -253,6 +262,12 @@ nav { gap: 2.25rem; }
 nav a { position: relative; justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
 
 /* 05  Home and shared buttons */
+/* The portrait and featured cards use display type. All three home sections
+   share the same heading size, including when the cards stack. */
+.home-page {
+    --hero-size: clamp(3.75rem, min(11.6vw, 23.5vh), 13.75rem);
+    --home-title-size: min(.8 * var(--hero-size), clamp(2.125rem, 10.5vw, clamp(3rem, 7.2vw, 6.5rem)));
+}
 .home-page header { position: relative; z-index: 1; }
 .hero {
     background: linear-gradient(#fff3f6, #fadcf3 52%, var(--lilac));
@@ -274,7 +289,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     padding-block: 1.5rem 5.5rem;
 }
 .hero h1 {
-    font-size: clamp(3.75rem, min(11.6vw, 23.5vh), 13.75rem);
+    font-size: var(--hero-size);
     line-height: .83;
     max-width: 4.4em;
     letter-spacing: -.035em;
@@ -374,10 +389,11 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     text-transform: uppercase;
     letter-spacing: .055em;
 }
-.headline, .featured-projects h2 {
-    font: 800 var(--home-title-size)/1 var(--heading-font);
+.home-page h2, .more-projects h2 {
+    font: 800 var(--section-title-size)/1 var(--heading-font);
     letter-spacing: -.045em;
 }
+.home-page h2 { font-size: var(--home-title-size); }
 .headline { margin-bottom: 1.5rem; }
 /* A project can choose its own stripe. Other headings keep the site lilac. */
 .headline span, h1 .highlight, #skills-title .highlight {
@@ -487,7 +503,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 #work { container-type: inline-size; }
 @container (max-width: 45rem) {
-    .featured-projects { --home-title-size: min(10.5vw, 4rem); max-width: 27rem; gap: 2.75rem; }
+    .featured-projects { max-width: 27rem; gap: 2.75rem; }
     .section-heading .text-link { font-size: 1rem; }
     .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
@@ -506,7 +522,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     padding-block: clamp(2rem, 5vh, 5rem);
 }
 .greeting {
-    font: 800 min(10.6vw, 20vh, 16rem)/.97 var(--heading-font);
+    font: 800 clamp(1rem, min(10.6vw, 20vh), 16rem)/.97 var(--heading-font);
     letter-spacing: -.035em;
     word-spacing: .045em;
     overflow-wrap: anywhere;
@@ -631,7 +647,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
         padding-block: var(--section-inset);
     }
     .mail-intro { text-align: center; }
-    .greeting { font-size: min(15vw, 4.5rem); }
+    .greeting { font-size: clamp(1rem, 15vw, 4.5rem); }
     .mail-hint, .mail-open-hint {
         justify-content: center;
         margin-top: 1rem;
@@ -935,8 +951,8 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .degrees .dates { margin-bottom: .625rem; }
 }
 @container (max-width: 15rem) {
-    .about-section h2 { font-size: 15cqw; }
-    .about-section h3 { font-size: 13cqw; }
+    .about-section h2 { font-size: clamp(1.5rem, 15cqw, var(--section-title-size)); }
+    .about-section h3 { font-size: clamp(1.25rem, 13cqw, var(--subheading-size)); }
     .timeline { font-size: 1rem; }
 }
 
@@ -994,7 +1010,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 .skill-groups li:not(:last-child)::after { content: ","; }
 
 @container (max-width: 45rem) {
-    .skills-intro { font-size: clamp(.9375rem, 4.25cqw, 1rem); }
     .skill-groups { grid-template-columns: minmax(0, 1fr); }
     .skill-groups h3 { margin-bottom: .875rem; }
     .skill-groups > div { padding-bottom: 2rem; }
@@ -1064,8 +1079,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 /* 12  Responsive navigation and home layouts */
 @media (max-width: 53.99rem) {
     body { font-size: 1rem; line-height: 1.5; }
-    h2 { font-size: 2rem; }
-    h3 { font-size: 1.375rem; }
     .city { font-size: 1.0625rem; }
     .button { font-size: 1rem; min-height: 3rem; }
     .hero .button { margin-top: 1.5rem; min-width: min(100%, 9.875rem); }
@@ -1128,12 +1141,13 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 @media (max-width: 72rem) {
     .intro-copy { width: 44%; }
-    .hero h1 { font-size: clamp(3.75rem, min(10vw, 19vh), 7.2rem); }
+    .home-page { --hero-size: clamp(3.75rem, min(10vw, 19vh), 7.2rem); }
     .portrait { width: 59%; right: -3%; }
 }
 @media (max-width: 43rem), (max-aspect-ratio: 4/5) {
     .intro-copy { width: 100%; padding-block: clamp(1.25rem, 5vh, 4rem) 0; }
-    .hero h1 { font-size: clamp(3.5rem, 21vw, 8rem); line-height: .89; }
+    .home-page { --hero-size: clamp(3.5rem, 21vw, 8rem); }
+    .hero h1 { line-height: .89; }
     .role { line-height: 1.36; margin-top: 1.125rem; }
     .portrait {
         position: static;
@@ -1166,7 +1180,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
         max-height: none;
     }
     .feature-copy, .invite .feature-copy { grid-area: 2 / 1; justify-self: center; }
-    .headline { font-size: min(12vw, 4rem); margin-bottom: 1rem; }
+    .headline { margin-bottom: 1rem; }
     .feature-copy p { font-size: var(--copy-size); text-wrap: balance; }
 }
 @media (max-width: 23rem) and (max-height: 38rem) {
@@ -1175,9 +1189,8 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .portrait { margin-top: 1rem; }
 }
 @media (min-width: 35rem) and (max-height: 35rem) {
-    .home-page { --header-height: 4rem; }
+    .home-page { --header-height: 4rem; --hero-size: clamp(2.75rem, min(10.5vw, 12vh), 4rem); }
     .intro-copy { width: 51%; padding-block: .625rem 1rem; }
-    .hero h1 { font-size: clamp(2.25rem, min(10.5vw, 12vh), 4rem); }
     .role { margin-top: .65rem; font-size: 1.25rem; }
     .city { margin-top: .25rem; font-size: 1rem; }
     .hero .button { margin-top: .75rem; min-height: 2.75rem; }
@@ -1260,7 +1273,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     font: 700 clamp(1.25rem, 2vw, 2rem)/1.2 var(--heading-font);
 }
 @media (min-width: 54rem), (min-width: 35rem) and (orientation: landscape) {
-    .case-study h1 { font-size: min(var(--title-size), 7.78vw, max(2rem, 20dvh)); }
     .case-category { text-box: trim-start cap alphabetic; padding-top: .09em; }
     .case-study h1 .highlight {
         background-image: linear-gradient(transparent 76%, var(--stripe, var(--lilac)) 76%);
@@ -1284,7 +1296,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .case-image img { height: 100%; object-fit: cover; }
 #publishing-name .series-name {
-    font-size: .48em;
+    font-size: max(1rem, .48em);
     line-height: 1.15;
     margin-bottom: .2em;
     letter-spacing: -.025em;
@@ -1313,7 +1325,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .brief .project-tags {
     margin-top: 1.5rem;
-    font-size: .875rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: .07em;
     text-transform: uppercase;
@@ -1515,23 +1527,15 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .channel-title time { width: 100%; }
     .channel-stats dl { grid-template-columns: 1fr; }
     .channel-stats dl div { flex-direction: row; align-items: center; justify-content: space-between; }
-    .channel-stats dd { font-size: min(8.5vw, 2.5rem); }
+    .channel-stats dd { font-size: clamp(1rem, 8.5vw, 2.5rem); }
 }
 
-/* Show the linked poster by default. The matching HTML media condition defers video loading. */
-.event-film video { display: none; width: 100%; height: auto; }
+/* The manual player keeps the poster and captions on the page until a tap. */
+.event-film video { display: block; width: 100%; height: auto; }
+.event-film video::cue { font-size: clamp(1rem, 2.5vw, 2.5rem); }
+.event-film .recap-auto { display: none; }
+.event-film video:focus-within { outline: 3px solid var(--ink); outline-offset: 4px; }
 .event-film figcaption { text-align: right; }
-.recap-still { display: block; position: relative; }
-.recap-still::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 50%;
-    background: #000b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3v18l14-9z' fill='white'/%3E%3C/svg%3E") center / 45% no-repeat;
-}
 
 .chapter .video-review {
     padding: clamp(1.25rem, 5vw, 5rem);
@@ -1610,7 +1614,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     padding-block: var(--content-gap) var(--section-inset);
 }
 .more-projects h2 {
-    font-size: var(--section-title-size);
     margin-bottom: var(--content-gap);
 }
 .more-grid {
@@ -1755,8 +1758,8 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .pixel-hand { animation: point-right .85s ease-in-out infinite alternate; }
     .letter[open] { animation: unfold 240ms ease-out; }
 
-    .event-film video { display: block; }
-    .recap-still { display: none; }
+    .event-film .recap-auto { display: block; }
+    .event-film .recap-manual { display: none; }
 
     /* Zoom the image inside its fixed frame on hover or keyboard focus. */
     .project-cover img { transition: transform 420ms cubic-bezier(.22, .61, .36, 1); }

@@ -26,7 +26,9 @@ The [assets](assets/) folder groups images, videos and documents by page and pro
 
 All seven pages use [style.css](style.css). Its numbered sections connect the HTML components to the rules that control them.
 
+- **Typography · Section 01.** Page titles, section headings, chapter headings and cards each use a shared size that scales with the screen. Text starts at 16px and respects larger browser settings.
 - **Project filters · Section 08.** Selecting a category changes the checked radio button. CSS uses `:has()` and `:checked` to show matching projects with their descriptions.
 - **Game links · Section 13.** Each game has its own URL fragment. For example, `#publishing` selects the Black Flag article through `:target`, so readers can share a direct link.
 - **Envelope and menu · Sections 07 and 12.** Native `<details>` and `<summary>` elements handle opening and closing with a tap, click or keyboard.
-- **Motion · Sections 02 and 20.** On desktop, cards animate on hover or keyboard focus. Phones and devices set to reduce motion use still artwork, including a transparent SVG envelope. The event recap loads when the reader taps its poster.
+- **Motion · Sections 02 and 20.** On desktop, cards animate on hover or keyboard focus. Phones and devices set to reduce motion use still artwork, including a transparent SVG envelope. The event recap loads when the reader presses play.
+- **Event video · Section 17.** On desktop the recap starts muted. Use the speaker control to hear the original song. English captions are included in the HTML so they also work when the page is opened offline.
