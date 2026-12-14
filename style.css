@@ -106,6 +106,38 @@ h1, h2, h3 {
 h1 { font-size: var(--title-size); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
 h3 { font-size: 1.5rem; line-height: 1.33; }
 p { text-wrap: pretty; }
+
+/* Keep the navigation and background steady while the new content fades in. */
+@keyframes page-enter {
+    from { opacity: 0; }
+}
+
+@keyframes section-pass {
+    from { opacity: .5; translate: 0 .75rem; }
+    entry-crossing 16%, exit-crossing 84% { opacity: 1; translate: none; }
+    to { opacity: .5; translate: 0 -.75rem; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* A different game is a new story, even though it uses the same HTML file. */
+    html:has(#about:target, #top:target, .case-cover:target) { scroll-behavior: smooth; }
+
+    .hero-layout, .profile-intro, .project-heading, .project-filters,
+    .project-grid, .case-grid, .contact-layout {
+        animation: page-enter 340ms ease-out;
+    }
+
+    /* Follow the scroll in either direction, leaving the reading area still. */
+    @supports (animation-timeline: view()) and (animation-range: entry-crossing 0% exit-crossing 100%) {
+        :where(.spread > *, .section-heading, .home-card, .story-row > .wrap,
+               .project-card, .overview > .wrap, .chapter-copy, .more-card,
+               .mailbox):not(:focus-within) {
+            animation: section-pass linear both;
+            animation-timeline: view();
+        }
+    }
+}
+
 /* Link text keeps its colour and weight during interaction. */
 a {
     color: inherit;
@@ -1356,23 +1388,22 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 
 /* Select a game by its URL. Simple browsers can read all three in order. */
 /* Reserve enough room for a wrapped navigation bar at large text sizes. */
-.game-story { scroll-margin-top: max(100vh, 18rem); }
+.game-story, .game-story .case-cover { scroll-margin-top: max(100vh, 18rem); }
 /* The URL focuses an entire article. Only links and controls need a focus ring. */
-.game-story:focus { outline: none; }
+.game-story:focus, .game-story .case-cover:focus { outline: none; }
 .case-games .for-publishing, .case-games .for-work { display: none; }
 @supports selector(:has(*)) {
     /* Start with Summon Shapes. A link to a different project switches stories. */
-    .game-story:not(#summon):not(:target),
-    .case-games:has(#publishing:target, #work-space:target) #summon,
-    .case-games:has(#publishing:target, #work-space:target) .for-summon {
+    .game-story:not(#summon):not(:target, :has(.case-cover:target)),
+    .case-games:has(#publishing:target, #work-space:target, .case-cover:target) :is(#summon, .for-summon) {
         display: none;
     }
 
     /* Skip and return links must keep the selected project open. */
-    .case-games:has(#publishing:target) .for-publishing,
-    .case-games:has(#work-space:target) .for-work { display: inline-flex; }
-    .case-games:has(#publishing:target) { --accent: #d7edf4; }
-    .case-games:has(#work-space:target) { --accent: #ffe1d1; }
+    .case-games:has(#publishing:target, #publishing-top:target) .for-publishing,
+    .case-games:has(#work-space:target, #work-space-top:target) .for-work { display: inline-flex; }
+    .case-games:has(#publishing:target, #publishing-top:target) { --accent: #d7edf4; }
+    .case-games:has(#work-space:target, #work-space-top:target) { --accent: #ffe1d1; }
 }
 
 /* A shared layout gives each story its own cover colour. */
