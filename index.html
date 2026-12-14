@@ -4,23 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Home | Suyi Liu, Game UI and Interaction Designer</title>
-    <!-- The browser tab and the header use the same SL logo. -->
-    <link rel="icon" href="assets/SL-spaced.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="assets/shared/suyi-liu-logo.svg" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="index" id="top">
-    <!-- Skip repeated navigation when browsing with a keyboard. -->
-    <a class="skip" href="#main"><span class="link-text">Skip to main content</span></a>
+<body class="home-page" id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- Site header. The same four links appear in the same order on every page. -->
     <header>
-        <div class="wrap mast">
-            <!-- The logo links home. Its alt text names the destination for screen readers. -->
-            <a class="signature" href="index.html">
-                <img class="site-logo" src="assets/SL-spaced.svg" width="460" height="320"
-                     alt="Suyi Liu home">
+        <div class="container header-inner">
+            <a class="logo-link" href="index.html">
+                <img class="site-logo" src="assets/shared/suyi-liu-logo.svg" width="460" height="320" alt="Suyi Liu home">
             </a>
-            <!-- The phone menu toggles the same links used on desktop. -->
+            <!-- On small screens, this toggle controls the nav directly below it (CSS 12). -->
             <details class="menu-toggle">
                 <summary aria-controls="main-nav">
                     <span class="sr-only">Main menu</span>
@@ -37,16 +32,16 @@
     </header>
 
     <main id="main">
-        <!-- Keep the name as text. The transparent photo can resize without covering it. -->
+        <!-- View projects opens the gallery. Scroll down jumps to the introduction on this page. -->
         <section class="hero" aria-labelledby="name">
-            <div class="wrap hero-layout">
+            <div class="container hero-layout">
                 <div class="intro-copy">
                     <h1 id="name">HI I'M SUYI LIU</h1>
                     <p class="role">Game UI &amp; interaction designer</p>
                     <p class="city">Based in Montréal</p>
-                    <a class="action" href="projects.html">View projects</a>
+                    <a class="button" href="projects.html">View projects</a>
                 </div>
-                <img class="portrait" src="assets/suyi-liu.png" width="1254" height="1254"
+                <img class="portrait" src="assets/home/suyi-liu-portrait.png" width="1254" height="1254"
                      alt="Suyi Liu in a black blazer with a teddy bear in a lilac sweater." fetchpriority="high">
                 <a class="scroll-link text-link" href="#about">
                     <span class="link-text">Scroll down</span>
@@ -55,16 +50,16 @@
             </div>
         </section>
 
-        <!-- A short introduction leads to the full story and CV. -->
-        <section class="bio wash" id="about" aria-labelledby="about-title">
-            <div class="wrap spread">
-                <img src="assets/controller.png" alt="" width="1122" height="1402" loading="lazy">
-                <div class="blurb">
+        <!-- The About and Contact sections share a layout with the image on opposite sides. -->
+        <section class="bio pink-section" id="about" aria-labelledby="about-title">
+            <div class="container feature-layout">
+                <img src="assets/home/game-controller.png" alt="" width="1122" height="1402" loading="lazy">
+                <div class="feature-copy">
                     <h2 class="headline" id="about-title">WHO <span>I AM</span></h2>
                     <p>I’m Suyi, a master’s student in Information Studies at McGill.
                         I’ve designed visual cues that tell players when to move
                         and a dashboard that helps publishing teams track a launch.</p>
-                    <a class="story-link text-link" href="about.html">
+                    <a class="text-link" href="about.html">
                         <span class="link-text">More about me</span>
                         <span class="arrow" aria-hidden="true"></span>
                     </a>
@@ -72,91 +67,78 @@
             </div>
         </section>
 
-        <!-- The white panel spans the screen. The three links stay aligned with the heading. -->
+        <!-- Each card links to one featured project. All projects opens the full collection. -->
         <section class="section-panel" id="work" aria-labelledby="work-title">
-            <div class="wrap selection">
+            <div class="container featured-projects">
                 <div class="section-heading">
                     <h2 id="work-title">PROJECTS</h2>
-                    <a class="story-link text-link" href="projects.html">
+                    <a class="text-link" href="projects.html">
                         <span class="link-text">All projects</span>
                         <span class="arrow" aria-hidden="true"></span>
                     </a>
                 </div>
 
-                <!-- Hover or focus to animate each 3D category icon. -->
-                <!-- Touch and reduced-motion users can play the silent videos manually. -->
-                <div class="tiles">
+                <!-- The stills work on every device. CSS 20 adds the frame animations on desktop. -->
+                <div class="featured-grid">
                     <article class="home-card">
                         <div class="card-media games-preview">
-                            <video controls muted playsinline preload="none"
-                                   aria-label="Silent animation of a handheld game console"
-                                   width="800" height="800" poster="assets/previews/games.webp"
-                                   src="assets/previews/games.mp4"></video>
+                            <img src="assets/home/previews/handheld.webp" width="800" height="800"
+                                 loading="lazy" alt="Handheld console with a pixel heart">
                         </div>
                         <div class="card-caption">
                             <h3>Games</h3>
                             <p>Summon Shapes</p>
                         </div>
-                        <a class="action" href="games.html" aria-label="View project: Summon Shapes">
-                            View project
-                        </a>
+                        <a class="button" href="games.html" aria-label="View project: Summon Shapes">View project</a>
                     </article>
 
                     <article class="home-card">
                         <div class="card-media ai-preview">
-                            <video controls muted playsinline preload="none"
-                                   aria-label="Silent animation of a robot"
-                                   width="800" height="800" poster="assets/previews/ai.webp"
-                                   src="assets/previews/ai.mp4"></video>
+                            <img src="assets/home/previews/robot.webp" width="800" height="800"
+                                 loading="lazy" alt="Robot with a pink antenna">
                         </div>
                         <div class="card-caption">
                             <h3>AI Products</h3>
                             <p>Signal Atlas</p>
                         </div>
-                        <a class="action" href="AI%20product.html" aria-label="View project: Signal Atlas">
-                            View project
-                        </a>
+                        <a class="button" href="ai-product.html" aria-label="View project: Signal Atlas">View project</a>
                     </article>
 
                     <article class="home-card">
                         <div class="card-media ux-preview">
-                            <video controls muted playsinline preload="none"
-                                   aria-label="Silent animation of a pink cursor"
-                                   width="800" height="800" poster="assets/previews/ux.webp"
-                                   src="assets/previews/ux.mp4"></video>
+                            <img src="assets/home/previews/cursor.webp" width="800" height="800"
+                                 loading="lazy" alt="Pink cursor">
                         </div>
                         <div class="card-caption">
                             <h3>UI&amp;UX</h3>
                             <p>Chrono Access</p>
                         </div>
-                        <a class="action" href="ux.html" aria-label="View project: Chrono Access">
-                            View project
-                        </a>
+                        <a class="button" href="ux.html" aria-label="View project: Chrono Access">View project</a>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Mirror the About section with the invitation on the left. -->
-        <section class="invite wash" aria-labelledby="contact-title">
-            <div class="wrap spread">
-                <div class="blurb">
+        <!-- Contact invitation and link to the contact page. -->
+        <section class="invite pink-section" aria-labelledby="contact-title">
+            <div class="container feature-layout">
+                <div class="feature-copy">
                     <h2 class="headline" id="contact-title">LET’S <span>TALK</span></h2>
                     <p>Working on a game or an app? Tell me what you’re building
                         and how I can help.</p>
-                    <a class="story-link text-link" href="contact.html">
+                    <a class="text-link" href="contact.html">
                         <span class="link-text">Contact me</span>
                         <span class="arrow" aria-hidden="true"></span>
                     </a>
                 </div>
-                <img src="assets/flip-phone.png" alt="" width="1122" height="1402" loading="lazy">
+                <img src="assets/home/flip-phone.png" alt="" width="1122" height="1402" loading="lazy">
             </div>
         </section>
     </main>
 
-    <!-- The browser opens and closes this letter without a script. -->
-    <footer class="signoff">
-        <div class="wrap">
+    <!-- Shared footer layout with a different letter on each page. -->
+    <footer class="contact-section">
+        <div class="container">
             <div class="mailbox">
                 <div class="mail-intro">
                     <p class="greeting">Hey,<br>Player 2!</p>
@@ -166,35 +148,28 @@
                             <span class="tap-hint">Tap to open.</span>
                             <span class="click-hint">Click to open.</span>
                         </span>
-                        <img class="pixel-hand" src="assets/pixel-hand.svg" width="64" height="48" alt="">
+                        <img class="pixel-hand" src="assets/shared/pixel-hand.svg" width="64" height="48" alt="">
                     </p>
                     <p class="mail-open-hint">I’d love to hear your take.</p>
                 </div>
 
+                <!-- The same summary opens the envelope and closes the letter (CSS 07). -->
                 <details class="letter">
-                    <!-- Click the envelope or press Enter. The same control becomes a close icon. -->
                     <summary>
-                        <span class="read sr-only">Open the envelope</span>
-                        <!-- The silent loop has a still cover for visitors who turn motion off. -->
+                        <span class="letter-label sr-only">Open the envelope</span>
+                        <!-- The video source uses the same desktop conditions as CSS 20. Phones show the SVG. -->
                         <span class="envelope" aria-hidden="true">
-                            <video autoplay muted loop playsinline width="864" height="600"
-                                   poster="assets/player-mail.svg">
-                                <source src="assets/player-mail.webm" type="video/webm"
-                                        media="(prefers-reduced-motion: no-preference)">
+                            <video autoplay muted loop playsinline preload="none" width="864" height="600"
+                                   poster="assets/shared/envelope.svg">
+                                <source src="assets/shared/envelope.webm" type="video/webm"
+                                        media="screen and (min-width: 54rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)">
                             </video>
-                            <img src="assets/player-mail.svg" alt="" width="720" height="500">
+                            <img src="assets/shared/envelope.svg" alt="" width="720" height="500">
                         </span>
 
-                        <span class="mail-close">
-                            <span class="sr-only">Close letter</span>
-                            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor"
-                                      stroke-width="2.5"/>
-                            </svg>
-                        </span>
+                        <span class="mail-close"><span class="sr-only">Close letter</span></span>
                     </summary>
 
-                    <!-- Each page asks a different question. Only Reply opens the mail app. -->
                     <div class="note">
                         <p>Which game taught you a move without saying a word?</p>
                         <p>Was it a flash of light, a sound, or something else?
@@ -207,16 +182,11 @@
                 </details>
             </div>
 
-            <!-- Keep the contact links available even when the note is closed. -->
-            <div class="credits">
+            <div class="footer-bar">
                 <p>© Suyi Liu 2026</p>
                 <div class="socials">
-                    <a href="mailto:suyiliu888@gmail.com">
-                        <span class="link-text">suyiliu888@gmail.com</span>
-                    </a>
-                    <a href="https://ca.linkedin.com/in/suyi-liu-338559281">
-                        <span class="link-text">LinkedIn</span>
-                    </a>
+                    <a href="mailto:suyiliu888@gmail.com"><span class="link-text">suyiliu888@gmail.com</span></a>
+                    <a href="https://ca.linkedin.com/in/suyi-liu-338559281"><span class="link-text">LinkedIn</span></a>
                     <a href="https://loria6.itch.io"><span class="link-text">itch.io</span></a>
                 </div>
                 <a class="text-link" href="#top">

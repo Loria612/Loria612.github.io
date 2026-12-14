@@ -1,7 +1,7 @@
-/* The fonts are bundled locally, so they work without a network connection. */
+/* 01  Fonts, colours, spacing and base styles */
 @font-face {
     font-family: "Bricolage Grotesque";
-    src: url("assets/fonts/bricolage.woff2") format("woff2");
+    src: url("assets/fonts/bricolage-grotesque.woff2") format("woff2");
     font-weight: 200 800;
     font-display: swap;
 }
@@ -12,15 +12,13 @@
     font-display: swap;
 }
 
-/* Page colours, typography and spacing shared by the seven pages. */
 :root {
     --ink: #000;
     --paper: #fff;
-    --wash: #fff1f6;
-    --tint: #f4dbfb;
-    --violet: #7826a8;
-    --display: "Bricolage Grotesque", sans-serif;
-    /* Shared type sizes. The home hero scales independently with the portrait. */
+    --soft-pink: #fff1f6;
+    --light-lilac: #f4dbfb;
+    --heading-font: "Bricolage Grotesque", sans-serif;
+    /* Page titles share one size. The home hero scales separately with its portrait. */
     --title-size: min(17.5vw, clamp(4.5rem, 7.78vw, 8rem));
     --section-title-size: min(10vw, clamp(3rem, 4.9vw, 5rem));
     --chapter-title-size: clamp(1.75rem, 3.6vw, 3.375rem);
@@ -29,24 +27,27 @@
     --intro-size: clamp(1.125rem, 1.6vw, 1.625rem);
     --copy-size: clamp(1.125rem, 1.5vw, 1.375rem);
     --support-size: clamp(1rem, 1.25vw, 1.25rem);
-    --bar: 5.5rem;
-    /* The gap between sections is two matching insets, one on each side. */
+    --screen-height: 100vh;
+    --header-height: 5.5rem;
     --page-start: clamp(4.5rem, min(9vw, 14vh), 9rem);
+    /* Two adjoining sections each contribute half of the standard gap. */
     --section-inset: clamp(3rem, 6vw, 6rem);
     --section-gap: calc(2 * var(--section-inset));
     --content-gap: clamp(1.5rem, 4vw, 4rem);
     --intro-gap: clamp(1.5rem, 2.5vw, 2.75rem);
     --filter-space: clamp(2rem, 3.5vw, 3.5rem);
-    --work-title-size: clamp(3rem, 7.2vw, 6.5rem);
+    --home-title-size: clamp(3rem, 7.2vw, 6.5rem);
     --section-radius: 2rem;
     --frame-radius: 1.25rem;
     --shadow-offset: .3125rem;
     --lilac: #e7b5ff;
-    /* At 1440px wide the image corners are 6px and the column gap is 15px. */
     --image-radius: calc(100vw / 240);
     --project-row-gap: calc(100vw / 24);
 }
-/* Scale the same soft corners for tablet and phone screens. */
+/* Use the visible viewport height as mobile browser controls appear and disappear. */
+@supports (height: 100dvh) {
+    :root { --screen-height: 100dvh; }
+}
 @media (max-width: 64rem) {
     :root {
         --image-radius: calc(100vw / 128);
@@ -63,42 +64,37 @@ body {
     background: var(--paper);
     font: 400 1.125rem/1.56 "DM Sans", sans-serif;
 }
-/* Keep the main gallery and page headings wide, with a limit on very large screens. */
-.wrap {
+.container {
     width: min(94%, 96.5rem);
     margin-inline: auto;
 }
-/* Let the header and footer span the screen with matching side margins. */
 @media (min-width: 43.01rem) {
-    header > .mast, .signoff > .wrap { width: 94%; }
+    header > .header-inner, .contact-section > .container { width: 94%; }
 }
-/* Where backgrounds change, round the top of the new section. */
-.bio, .section-panel, .invite, .story-row, .overview, .signoff {
+.bio, .section-panel, .invite, .about-section, .overview, .contact-section {
     border-radius: var(--section-radius) var(--section-radius) 0 0;
 }
-.section-panel, .story-row, .overview { background: var(--paper); }
+.section-panel, .about-section, .overview { background: var(--paper); }
 
-/* Extend the colour above into the two corners without moving the content. */
-.wash {
-    background: var(--wash);
-    box-shadow: 0 var(--section-radius) var(--wash);
+.pink-section {
+    background: var(--soft-pink);
+    box-shadow: 0 var(--section-radius) var(--soft-pink);
 }
 .hero { box-shadow: 0 var(--section-radius) var(--lilac); }
 .case-cover { box-shadow: 0 var(--section-radius) var(--accent); }
 
 img { display: block; width: 100%; height: auto; }
 
-/* Match project media, inset panels and skill cards to the All Projects covers. */
-img:not(.site-logo), .cover, .case-art, .more-preview,
-.card-media, .card-media video, .event-film video,
-.skill-groups > div, .shape-key, .sequence, .room-detail, .channel-stats, .video-review,
+img:not(.site-logo), .project-cover, .case-image,
+.card-media, .event-film video,
+.skill-groups > div, .shape-key, .room-controls, .room-detail, .channel-stats, .video-review,
 .route-board, .route-detail, .comparison figure, .report-steps,
 .analytics-board, .dashboard-stage, .chart-stage, .post-stage, .assistant-view {
     border-radius: var(--image-radius);
 }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 {
-    font: 700 2.5rem/1.2 var(--display);
+    font: 700 2.5rem/1.2 var(--heading-font);
     letter-spacing: -.018em;
     text-wrap: balance;
     overflow-wrap: anywhere;
@@ -107,54 +103,60 @@ h1 { font-size: var(--title-size); line-height: 1; font-weight: 800; letter-spac
 h3 { font-size: 1.5rem; line-height: 1.33; }
 p { text-wrap: pretty; }
 
-/* Keep the navigation and background steady while the new content fades in. */
+/* 02  Animation keyframes, enabled on desktop in section 20 */
+/* Fade in the main content once when a page opens. */
 @keyframes page-enter {
     from { opacity: 0; }
 }
 
+/* Sections stay fully visible in the reading area and fade slightly near the screen edges. */
 @keyframes section-pass {
     from { opacity: .5; translate: 0 .75rem; }
     entry-crossing 16%, exit-crossing 84% { opacity: 1; translate: none; }
     to { opacity: .5; translate: 0 -.75rem; }
 }
 
-@media screen and (prefers-reduced-motion: no-preference) {
-    /* A different game is a new story, even though it uses the same HTML file. */
-    html:has(#about:target, #top:target, .case-cover:target) { scroll-behavior: smooth; }
-
-    .hero-layout, .profile-intro, .project-heading, .project-filters,
-    .project-grid, .case-grid, .contact-layout {
-        animation: page-enter 340ms ease-out;
-    }
-
-    /* Follow the scroll in either direction, leaving the reading area still. */
-    @supports (animation-timeline: view()) and (animation-range: entry-crossing 0% exit-crossing 100%) {
-        :where(.spread > *, .section-heading, .home-card, .story-row > .wrap,
-               .project-card, .overview > .wrap, .chapter-copy, .more-card,
-               .mailbox):not(:focus-within) {
-            animation: section-pass linear both;
-            animation-timeline: view();
-        }
-    }
+/* Fade the animated layer in and out over the original card image. */
+@keyframes show-preview {
+    0%, 100% { opacity: 0; }
+    6%, 92% { opacity: 1; }
 }
 
-/* Link text keeps its colour and weight during interaction. */
+/* Two animations move across the columns and down the rows of one image sheet. */
+@keyframes sprite-columns {
+    to { background-position-x: 100%; }
+}
+
+@keyframes sprite-rows {
+    to { background-position-y: 100%; }
+}
+
+/* The hand points towards the closed envelope. */
+@keyframes point-right {
+    to { transform: translateX(.6em); }
+}
+
+/* The opened letter rises a short distance as it fades in. */
+@keyframes unfold {
+    from { opacity: 0; translate: 0 .875rem; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+/* 03  Links, arrows and keyboard focus */
 a {
     color: inherit;
     font-weight: 500;
     text-decoration: none;
 }
 
-/* Only the label is underlined. The arrow stays separate. */
 .text-link {
     display: inline-flex;
     align-items: center;
     gap: .5em;
     max-width: 100%;
     min-height: 2.75rem;
-    text-decoration: none;
 }
-/* Draw the line inside the label width so it never runs under an arrow. */
+/* Underline the label, leaving its arrow free to move. */
 .link-text {
     display: block;
     position: relative;
@@ -174,8 +176,7 @@ a {
     transform-origin: left;
     pointer-events: none;
 }
-/* Headings have less space below the letters than ordinary links. */
-.caption .link-text::after, .more-card .link-text::after { bottom: -.1em; }
+.project-caption .link-text::after, .more-card .link-text::after { bottom: -.1em; }
 
 /* Reveal the line for keyboard and mouse users. Keep the current page marked. */
 nav [aria-current] .link-text::after {
@@ -192,43 +193,25 @@ main:has(#all:checked) .project-card:has(:focus-visible) .link-text::after {
         transform: scaleX(1);
     }
 }
-@media (prefers-reduced-motion: no-preference) {
-    .link-text::after { transition: transform 280ms ease-out; }
-}
 
-/* Reuse the same diagonal arrow for links and recommended project titles. */
+/* Rotate one arrow shape for each direction. The shift moves it along that direction. */
 .arrow, .more-card h3::after {
-    --drawing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' \
+    --arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' \
         viewBox='0 0 18 18'%3E%3Cpath fill='none' stroke='black' stroke-width='2' \
         d='M1 2H16V17 M1.7 16.3L16 2'/%3E%3C/svg%3E");
     flex: none;
     width: 1em;
     height: 1em;
     background-color: currentColor;
-    -webkit-mask: var(--drawing) center / contain no-repeat;
-    mask: var(--drawing) center / contain no-repeat;
+    -webkit-mask: var(--arrow-icon) center / contain no-repeat;
+    mask: var(--arrow-icon) center / contain no-repeat;
 }
-/* Leave room for the wider corners after rotating the same icon up and down. */
 .arrow-up, .arrow-down { font-size: .9em; margin-right: .22em; }
-.arrow-up { transform: rotate(-45deg); --step: 0 -3px; }
-.arrow-down { transform: rotate(135deg); --step: 0 3px; }
-.arrow-right { transform: rotate(45deg); --step: 3px 0; margin-inline: .15em; }
-.gallery-arrow { font-size: .8em; }
+.arrow-up { transform: rotate(-45deg); --arrow-shift: 0 -3px; }
+.arrow-down { transform: rotate(135deg); --arrow-shift: 0 3px; }
+.arrow-right { transform: rotate(45deg); --arrow-shift: 3px 0; margin-inline: .15em; }
+.gallery-arrow, .more-card h3::after { font-size: .8em; margin-right: 3px; }
 
-/* Move each arrow in its own direction without changing its rotation. */
-@media (prefers-reduced-motion: no-preference) {
-    .arrow, .more-card h3::after { transition: translate 240ms ease-out; }
-    a:focus-visible .arrow, .more-card:focus-visible h3::after {
-        translate: var(--step, 3px -3px);
-    }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    a:hover .arrow, .more-card:hover h3::after {
-        translate: var(--step, 3px -3px);
-    }
-}
-
-/* Keep the icon visible in Windows high contrast mode. */
 @media (forced-colors: active) {
     .arrow, .more-card h3::after {
         forced-color-adjust: none;
@@ -236,16 +219,15 @@ main:has(#all:checked) .project-card:has(:focus-visible) .link-text::after {
     }
 }
 
-/* Keyboard users get a visible ring on light and dark backgrounds. */
 a:focus-visible, .menu-toggle summary:focus-visible {
     outline: 3px solid var(--ink);
     outline-offset: 4px;
     box-shadow: 0 0 0 4px var(--paper);
 }
 
-/* Hide the skip link until it receives keyboard focus. */
-.skip { position: absolute; left: 1rem; top: -10rem; z-index: 3; }
-.skip:focus { top: 1rem; background: var(--paper); padding: .75rem; }
+.skip-link { position: absolute; left: 1rem; top: -10rem; z-index: 3; }
+.skip-link:focus { top: 1rem; background: var(--paper); padding: .75rem; }
+/* Keep labels and radio inputs available to screen readers and keyboard users. */
 .sr-only, .filters input {
     position: absolute;
     width: 1px;
@@ -255,29 +237,27 @@ a:focus-visible, .menu-toggle summary:focus-visible {
     white-space: nowrap;
 }
 
-/* Each header continues the colour of its first section. */
-.about header, .projects header, .contact header { background: var(--wash); }
-.mast, nav, .signature, nav a {
+/* 04  Site header */
+.about-page header, .projects-page header, .contact-page header { background: var(--soft-pink); }
+.header-inner, nav, .logo-link, nav a {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
 }
-.mast { justify-content: space-between; min-height: var(--bar); }
-.mast a { min-height: 2.75rem; }
-/* Keep the logo link easy to tap without stretching the artwork. */
-.signature { min-width: 2.75rem; }
-.site-logo { width: 2.32rem; height: auto; }
-/* Wide screens show all four links and hide the menu switch. */
+.header-inner { justify-content: space-between; min-height: var(--header-height); }
+.header-inner a { min-height: 2.75rem; }
+.logo-link { min-width: 2.75rem; }
+.site-logo { width: 2.32rem; }
 .menu-toggle { display: none; }
 nav { gap: 2.25rem; }
 nav a { position: relative; justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
 
-/* Let the gradient continue behind the header. Use the full visible screen. */
-.index header { position: relative; z-index: 1; }
+/* 05  Home and shared buttons */
+.home-page header { position: relative; z-index: 1; }
 .hero {
     background: linear-gradient(#fff3f6, #fadcf3 52%, var(--lilac));
-    margin-top: calc(-1 * var(--bar));
-    padding-top: var(--bar);
+    margin-top: calc(-1 * var(--header-height));
+    padding-top: var(--header-height);
     overflow: hidden;
 }
 .hero-layout {
@@ -285,17 +265,14 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100vh - var(--bar));
-    min-height: calc(100dvh - var(--bar));
+    min-height: calc(var(--screen-height) - var(--header-height));
 }
 .intro-copy {
     position: relative;
     z-index: 1;
-    /* Keep the full name on the second line inside the narrower layout. */
     width: 55%;
     padding-block: 1.5rem 5.5rem;
 }
-/* Scale the two-line name with the screen. Short windows need room for the button too. */
 .hero h1 {
     font-size: clamp(3.75rem, min(11.6vw, 23.5vh), 13.75rem);
     line-height: .83;
@@ -305,14 +282,13 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .role {
     margin-top: 1.5rem;
-    font: 700 clamp(1.375rem, 2.23vw, 2.375rem)/1.25 var(--display);
+    font: 700 clamp(1.375rem, 2.23vw, 2.375rem)/1.25 var(--heading-font);
     letter-spacing: -.01em;
     text-wrap: balance;
 }
 .city { margin-top: .5rem; font-size: 1.25rem; line-height: 1.5; }
 
-/* Main actions use a transparent, rounded outline. */
-.action {
+.button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -322,64 +298,34 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     padding: .5rem 1.5rem;
     border: 2px solid var(--ink);
     border-radius: 4rem;
-    --action-ink: var(--ink);
-    color: var(--action-ink);
+    --button-text: var(--ink);
+    color: var(--button-text);
     background-color: transparent;
     background-position: right;
     font: 500 1.125rem/1.4 "DM Sans", sans-serif;
     letter-spacing: normal;
     word-spacing: normal;
     text-align: center;
-    text-decoration: none;
     overflow-wrap: anywhere;
     cursor: pointer;
 }
-/* Slide the black half of the background into view from the left. */
-.action:focus-visible, .project-link:focus-visible .action {
-    --action-ink: var(--paper);
+.button:focus-visible, .project-link:focus-visible .button {
+    --button-text: var(--paper);
     --fill-delay: 280ms;
     background-position: left;
     background-color: var(--ink);
 }
 @media (hover: hover) {
-    .action:hover {
-        --action-ink: var(--paper);
+    .button:hover {
+        --button-text: var(--paper);
         --fill-delay: 280ms;
         background-position: left;
         background-color: var(--ink);
     }
 }
 
-/* A second layer turns only the letters over the black fill white. */
-@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    @supports (background-clip: text) {
-        /* Home cards switch colours immediately because the artwork already moves. */
-        .action:not(.home-card *) {
-            background-image:
-                linear-gradient(to right, var(--paper) 50%, var(--ink) 50%),
-                linear-gradient(to right, var(--ink) 50%, transparent 50%);
-            background-size: 200% 100%;
-            background-repeat: no-repeat;
-            background-origin: border-box;
-            background-clip: text, border-box;
-            color: transparent;
-            /* Finish with solid black to avoid a hairline at fractional zoom. */
-            transition: background-position 280ms ease-out,
-                background-color 0s var(--fill-delay, 0s);
-        }
-        /* Switch the right arrow's colour as the fill reaches it. */
-        .action .arrow-right {
-            color: var(--action-ink);
-            transition: translate 240ms ease-out, color 0s 25ms;
-        }
-        .action:hover .arrow-right, .project-link:focus-visible .arrow-right {
-            transition-delay: 0s, 185ms;
-        }
-    }
-}
-.hero .action { margin-top: 2.125rem; min-width: min(100%, 11rem); }
+.hero .button { margin-top: 2.125rem; min-width: min(100%, 11rem); }
 
-/* The transparent portrait rests on the lower edge, beside the introduction. */
 .portrait {
     position: absolute;
     right: -1.5%;
@@ -398,10 +344,8 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     font-size: 1rem;
 }
 
-/* Each section fills the visible screen and can grow when text is enlarged. */
-.bio, .selection, .invite, .signoff > .wrap {
-    min-height: 100vh;
-    min-height: 100dvh;
+.bio, .featured-projects, .invite, .contact-section > .container {
+    min-height: var(--screen-height);
 }
 /* Keep native scrolling free between the full-height sections. */
 .bio, .invite {
@@ -409,15 +353,14 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     align-items: center;
 }
 
-/* A pair of magazine-style spreads frame the projects. */
-.spread {
+.feature-layout {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: center;
     gap: clamp(1rem, 1.67vw, 1.5rem);
     padding-block: 6vh;
 }
-.spread img {
+.feature-layout img {
     grid-area: 1 / 1 / 2 / 6;
     justify-self: end;
     width: auto;
@@ -425,15 +368,14 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     max-height: 74vh;
     object-fit: contain;
 }
-.blurb { grid-area: 1 / 7 / 2 / 13; max-width: 35rem; }
+.feature-copy { grid-area: 1 / 7 / 2 / 13; max-width: 35rem; }
 .eyebrow {
     font: 700 1rem/1.4 "DM Sans", sans-serif;
     text-transform: uppercase;
     letter-spacing: .055em;
 }
-/* About and Contact share a heading style and the same reading width. */
-.headline, .selection h2 {
-    font: 800 var(--work-title-size)/1 var(--display);
+.headline, .featured-projects h2 {
+    font: 800 var(--home-title-size)/1 var(--heading-font);
     letter-spacing: -.045em;
 }
 .headline { margin-bottom: 1.5rem; }
@@ -443,19 +385,18 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
 }
-.blurb p {
+.feature-copy p {
     max-width: 44ch;
     font-size: clamp(1.125rem, 1.67vw, 1.5rem);
     line-height: 1.5;
 }
-.blurb .story-link { margin-top: 1rem; }
+.feature-copy .text-link { margin-top: 1rem; }
 
-/* Swap the two columns without covering the phone or its charm. */
-.invite .blurb { grid-column: 1 / 7; justify-self: end; }
+.invite .feature-copy { grid-column: 1 / 7; justify-self: end; }
 .invite img { grid-column: 8 / 13; justify-self: start; }
 
-/* Keep the project section centred when it fits in one screen. */
-.selection {
+/* 06  Featured project cards */
+.featured-projects {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
@@ -470,11 +411,8 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     justify-content: space-between;
     gap: .5rem;
 }
-.section-heading .story-link {
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-}
+.section-heading .text-link { font-size: var(--copy-size); }
 
-/* Reuse the same black frame and offset shadow across the site. */
 .home-card, .note, .profile-photo {
     background: var(--paper);
     border: 2px solid var(--ink);
@@ -482,56 +420,29 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
 }
 
-/* Enlarge the card or letter without shifting nearby content. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .home-card, .letter[open], .envelope {
-        transition: transform 200ms ease-out;
-    }
-    .home-card:hover, .home-card:focus-within,
-    .letter[open]:hover, .letter[open]:focus-within,
-    .letter summary:hover .envelope, .letter summary:focus-visible .envelope {
-        transform: scale(1.03);
-    }
-}
-/* Leave space for the shadows between cards and along the outer edges. */
-.tiles {
+/* Reserve space on the right and bottom for the card shadows. */
+.featured-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1.5rem, 2.22vw, 2rem);
     padding: 0 var(--shadow-offset) var(--shadow-offset) 0;
 }
 .home-card {
-    --inset: clamp(.875rem, 1.25vw, 1.25rem);
     container-type: inline-size;
     position: relative;
     display: flex;
     flex-direction: column;
     gap: clamp(1.125rem, 1.5vw, 1.5rem);
-    padding: var(--inset);
+    padding: clamp(.875rem, 1.25vw, 1.25rem);
 }
-/* The still cover and the animation share the original square frame. */
 .card-media {
     position: relative;
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
-    background: var(--wash);
+    background: var(--soft-pink);
 }
 
-/* Keep the native play controls above the link that covers the card. */
-.card-media video {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-.card-media video:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: -4px;
-}
-/* Line up the category and project name with the edges of the artwork. */
 .card-caption {
     display: flex;
     justify-content: space-between;
@@ -539,8 +450,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     gap: 1rem;
 }
 .card-caption h3 {
-    /* Keep AI Products on one line beside the project name. */
-    font: 800 clamp(1.875rem, min(2.875vw, 4.8vh), 2.6875rem)/1.05 var(--display);
+    font: 800 clamp(1.875rem, min(2.875vw, 4.8vh), 2.6875rem)/1.05 var(--heading-font);
     letter-spacing: -.035em;
 }
 .card-caption p {
@@ -550,7 +460,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     overflow-wrap: anywhere;
     text-align: right;
 }
-/* Stack the labels when the card is narrow or the reader enlarges the text. */
+/* Stack the labels when the card itself becomes narrow. */
 @container (max-width: 18.5rem) {
     .card-caption {
         flex-direction: column;
@@ -559,83 +469,33 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     }
     .card-caption h3, .card-caption p { text-align: center; }
 }
-/* Match the button to the full width of the cover and align all three bottoms. */
-.home-card .action {
+.home-card .button {
     width: 100%;
     margin-top: auto;
     padding-inline: .75rem;
 }
 /* Extend the project link across the card. */
-.home-card .action::after {
+.home-card .button::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: var(--frame-radius);
 }
 
-/* With a mouse, show a still cover until the card is hovered or focused. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .card-media video { display: none; }
-    .card-media { background-position: center; background-size: cover; }
-    .games-preview {
-        background-image: url("assets/previews/games.webp");
-        --frames: url("assets/previews/games-frames.webp");
-    }
-    .ai-preview {
-        background-image: url("assets/previews/ai.webp");
-        --frames: url("assets/previews/ai-frames.webp");
-    }
-    .ux-preview {
-        background-image: url("assets/previews/ux.webp");
-        --frames: url("assets/previews/ux-frames.webp");
-    }
-
-    /* Each image holds 72 frames. Show one square from the grid at a time. */
-    .home-card:hover .card-media::after,
-    .home-card:focus-within .card-media::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image: var(--frames);
-        background-size: 900% 800%;
-        /* Read 9 frames per row, then move down through all 8 rows in 3 seconds. */
-        animation: across 375ms steps(9, jump-none) 8, down 3s steps(8, jump-none),
-                   show-preview 3s both;
-    }
-}
-/* Return to the same still icon when the short preview ends. */
-@keyframes show-preview {
-    0%, 100% { opacity: 0; }
-    6%, 92% { opacity: 1; }
-}
-@keyframes across {
-    to { background-position-x: 100%; }
-}
-@keyframes down {
-    to { background-position-y: 100%; }
-}
-/* Leave room for the heading, labels and buttons above and below the three covers. */
 @media (min-width: 64rem) {
-    .selection { max-width: max(64rem, 258vh - 44rem); }
+    .featured-projects { max-width: max(64rem, 258vh - 44rem); }
 }
-/* Measure the section in rem so larger text can also trigger a single column. */
 #work { container-type: inline-size; }
 @container (max-width: 45rem) {
-    .selection { --work-title-size: min(10.5vw, 4rem); max-width: 27rem; gap: 2.75rem; }
-    .section-heading .story-link { font-size: 1rem; }
-    .tiles { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .featured-projects { --home-title-size: min(10.5vw, 4rem); max-width: 27rem; gap: 2.75rem; }
+    .section-heading .text-link { font-size: 1rem; }
+    .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
 
-/* All, category filters and More Projects share the same landscape crop. */
-.cover { width: 100%; overflow: hidden; }
-.cover img, .more-preview img { aspect-ratio: 1.53; object-fit: cover; }
-
-/* The footer echoes the pink and lilac colours at the top of the page. */
-.signoff { background: linear-gradient(var(--wash), var(--lilac)); }
-/* On Home, separate the footer from the pale pink contact section. */
-.index .signoff { background: linear-gradient(var(--tint), var(--lilac)); }
-.signoff > .wrap { display: flex; flex-direction: column; }
-/* The greeting stays on the left when the envelope opens on the right. */
+/* 07  Envelope and footer */
+.contact-section { background: linear-gradient(var(--soft-pink), var(--lilac)); }
+.home-page .contact-section { background: linear-gradient(var(--light-lilac), var(--lilac)); }
+.contact-section > .container { display: flex; flex-direction: column; }
 .mailbox {
     display: grid;
     grid-template-columns: minmax(0, 51fr) minmax(0, 46fr);
@@ -646,7 +506,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     padding-block: clamp(2rem, 5vh, 5rem);
 }
 .greeting {
-    font: 800 min(10.6vw, 20vh, 16rem)/.97 var(--display);
+    font: 800 min(10.6vw, 20vh, 16rem)/.97 var(--heading-font);
     letter-spacing: -.035em;
     word-spacing: .045em;
     overflow-wrap: anywhere;
@@ -666,13 +526,12 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     width: 3em;
     border-radius: 0;
 }
-/* Match the instruction to the main input device. */
 .tap-hint { display: none; }
 @media (pointer: coarse) {
     .tap-hint { display: inline; }
     .click-hint, .mail-hint .pixel-hand { display: none; }
 }
-/* Change the hint once the reader has opened the envelope. */
+/* Change the prompt to match the open or closed state of the letter. */
 .mail-open-hint, .mailbox:has(.letter[open]) .mail-hint { display: none; }
 .mailbox:has(.letter[open]) .mail-open-hint { display: flex; }
 
@@ -689,7 +548,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     outline-offset: 4px;
 }
 
-/* Keep the silent animation inside the column. Use the still image for reduced motion. */
+/* The transparent SVG is the default, including on touch screens. */
 .envelope {
     display: block;
     width: 100%;
@@ -702,13 +561,9 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .envelope video { display: none; pointer-events: none; }
 .envelope video::-webkit-media-controls { display: none !important; }
-@media (prefers-reduced-motion: no-preference) {
-    .envelope img { display: none; }
-    .envelope video { display: block; }
-}
 
-/* Move the native toggle to the top right of the open letter. */
-.mail-close, .letter[open] .read, .letter[open] .envelope { display: none; }
+/* Move the summary to the corner of the open letter and show the close icon. */
+.mail-close, .letter[open] .letter-label, .letter[open] .envelope { display: none; }
 .letter[open] summary {
     position: absolute;
     z-index: 1;
@@ -723,54 +578,52 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     place-items: center;
     height: 100%;
 }
-@media (prefers-reduced-motion: no-preference) {
-    .pixel-hand { animation: point .85s ease-in-out infinite alternate; }
-    .letter[open] { animation: unfold 240ms ease-out; }
+.mail-close::before, .mail-close::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 1.25rem;
+    height: 2.5px;
+    background: currentColor;
+    transform: rotate(45deg);
 }
-@keyframes point {
-    to { transform: translateX(.6em); }
-}
-@keyframes unfold {
-    from { opacity: 0; translate: 0 .875rem; }
-    to { opacity: 1; translate: 0 0; }
+.mail-close::after { transform: rotate(-45deg); }
+@media (forced-colors: active) {
+    .mail-close { forced-color-adjust: none; color: ButtonText; }
 }
 
-/* Reserve space above the question for the close icon. */
 .note {
     padding: clamp(4rem, 4.3vw, 6rem) clamp(2rem, 3.4vw, 5rem) clamp(2rem, 3.4vw, 5rem);
     font-size: clamp(1.125rem, 1.23vw, 1.625rem);
     overflow-wrap: anywhere;
 }
 .note p:first-child {
-    font: 700 clamp(1.5rem, 2.25vw, 3rem)/1.15 var(--display);
+    font: 700 clamp(1.5rem, 2.25vw, 3rem)/1.15 var(--heading-font);
     text-wrap: balance;
     margin-bottom: 1rem;
 }
 .note a { margin-top: 1rem; }
 
-/* Let the contact links wrap without crowding the copyright or Back to top. */
-.credits, .socials {
+.footer-bar, .socials {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: .5rem 1.5rem;
 }
-.credits a {
+.footer-bar a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     overflow-wrap: anywhere;
 }
-.credits {
+.footer-bar {
     padding-block: clamp(1.5rem, 1.7vw, 2.5rem);
     border-top: 1px solid;
     font-size: clamp(1rem, .95vw, 1.25rem);
 }
 
-/* Centre the greeting, envelope and both rows of links on the same axis. */
 @media (max-width: 54rem) {
-    footer.signoff > .wrap { min-height: 0; max-width: 32rem; }
+    footer.contact-section > .container { min-height: 0; max-width: 32rem; }
     .mailbox {
         grid-template-columns: minmax(0, 1fr);
         width: 100%;
@@ -790,7 +643,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .mail-hint .pixel-hand { display: none; }
     .mailbox .envelope { height: min(55vw, 15rem); }
     .note { padding: 3.75rem 1.5rem 1.5rem; font-size: 1rem; }
-    footer.signoff .credits {
+    footer.contact-section .footer-bar {
         justify-content: center;
         padding-block: 1.25rem;
         gap: .25rem 1.5rem;
@@ -798,10 +651,9 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .socials { width: 100%; justify-content: center; order: -1; }
 }
 @media (max-width: 35rem) {
-    .credits { padding-block: 1rem; }
+    .footer-bar { padding-block: 1rem; }
     .socials { gap: .25rem 1rem; }
 }
-/* Fit the contact links and the full letter on small phones. */
 @media (max-width: 23rem) {
     .note { padding: 3.75rem 1rem 1rem; }
     .note p:first-child { font-size: 1.375rem; margin-bottom: .75rem; }
@@ -810,8 +662,11 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .socials a:first-child { width: 100%; justify-content: center; }
 }
 
-/* Line up the introduction and covers, with room for the filters below. */
-.intro, .profile { padding-block: var(--page-start) var(--section-inset); }
+/* 08  Project list and category filters */
+.project-cover { width: 100%; overflow: hidden; }
+.project-cover img { aspect-ratio: 1.53; object-fit: cover; }
+
+.projects-intro, .profile { padding-block: var(--page-start) var(--section-inset); }
 .project-heading, .project-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -826,12 +681,10 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     text-wrap: balance;
 }
 
-/* Give each half of the sentence its own line on wide screens. */
 @media (min-width: 65rem) {
     .project-heading p span { display: block; }
 }
 
-/* Keep the four equal pills on their own row above the covers. */
 .project-filters { container-type: inline-size; }
 .filters {
     display: none;
@@ -875,38 +728,35 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     }
 }
 
-/* All uses two equal columns. The fifth project stays in the left column. */
 .project-grid {
     row-gap: var(--project-row-gap);
     padding-block: var(--filter-space) var(--section-inset);
 }
 .project-card { position: relative; min-width: 0; }
-/* Only the button is a link in the category views. */
-.caption { padding-top: clamp(.75rem, 1.04vw, 1.25rem); }
-.caption h2 {
+.project-caption { padding-top: clamp(.75rem, 1.04vw, 1.25rem); }
+.project-caption h2, .more-card h3 {
     font-size: var(--card-title-size);
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -.015em;
 }
-.discipline { color: #514953; font-size: 1rem; }
-.description { font-size: var(--copy-size); max-width: 46ch; margin-top: 1.5rem; }
+.project-type { color: #514953; font-size: 1rem; }
+.project-description { font-size: var(--copy-size); max-width: 46ch; margin-top: 1.5rem; }
 .project-link {
     display: flex;
     width: fit-content;
     max-width: 100%;
     margin-top: clamp(1.25rem, 2vw, 2rem);
     border-radius: 4rem;
-    text-decoration: none;
 }
-.project-link .action { gap: .75rem; }
+.project-link .button { gap: .75rem; }
 .gallery-arrow { display: none; }
 
 /* Without :has(), all five projects remain visible with full descriptions. */
 @supports selector(:has(*)) {
     .filters { display: grid; }
-    /* In All, put the arrow beside the title and extend the link over the cover. */
-    main:has(#all:checked) .caption {
+    /* In All, place the arrow beside the title and make the entire card clickable. */
+    main:has(#all:checked) .project-caption {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         column-gap: .5em;
@@ -920,14 +770,15 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
         inset: 0;
     }
     main:has(#all:checked) .gallery-arrow { display: block; }
-    main:has(#all:checked) .discipline { grid-column: 1 / -1; margin-top: .375rem; }
-    main:has(#all:checked) .description,
-    main:has(#all:checked) .project-link .action,
-    main:has(#games:checked) article:not(.games),
-    main:has(#ai:checked) article:not(.ai),
-    main:has(#ux:checked) article:not(.ux) { display: none; }
+    main:has(#all:checked) .project-type { grid-column: 1 / -1; margin-top: .375rem; }
+    /* The checked radio hides either the extra details or the projects outside its category. */
+    main:has(#all:checked) .project-description,
+    main:has(#all:checked) .project-link .button,
+    main:has(#games:checked) article:not(.game-project),
+    main:has(#ai:checked) article:not(.ai-project),
+    main:has(#ux:checked) article:not(.ux-project) { display: none; }
 
-    /* Filtered results always span a row. Add the second column only when it fits. */
+    /* Give each filtered project a full row for its description and button. */
     main:has(#all:not(:checked)) .project-card { grid-column: 1 / -1; }
     @media (min-width: 54rem) {
         main:has(#all:not(:checked)) .project-card {
@@ -936,57 +787,51 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
             column-gap: inherit;
             align-items: center;
         }
-        /* Leave room between the cover and the text. */
-        main:has(#all:not(:checked)) .caption {
+        main:has(#all:not(:checked)) .project-caption {
             padding-top: 0;
             padding-left: clamp(.5rem, 5vw - 1.5rem, 4rem);
         }
     }
-    main:has(#all:not(:checked)) .caption h2 {
+    main:has(#all:not(:checked)) .project-caption h2 {
         font-size: var(--chapter-title-size);
         margin-bottom: .75rem;
     }
 }
 
-/* The image leads each entry in the single-column view. */
 @media (max-width: 53.99rem) {
-    .filters { font-size: 1rem; }
     .project-grid { row-gap: clamp(2.5rem, 8vw, 3rem); }
-    main:has(#all:not(:checked)) .caption { padding-top: 1.25rem; }
-    main:has(#all:not(:checked)) .caption h2 { margin-bottom: .25rem; }
-    .description { margin-top: .875rem; max-width: 56ch; }
+    main:has(#all:not(:checked)) .project-caption { padding-top: 1.25rem; }
+    main:has(#all:not(:checked)) .project-caption h2 { margin-bottom: .25rem; }
+    .project-description { margin-top: .875rem; max-width: 56ch; }
 }
 
-/* Keep the four pills and align the text, controls and covers. */
 @media (max-width: 43rem) {
     .project-heading, .project-filters, .project-grid { max-width: 34rem; }
     .project-heading, .project-grid { grid-template-columns: minmax(0, 1fr); }
     .project-heading { row-gap: var(--intro-gap); }
     .filters { gap: .25rem; }
 }
-/* Use two columns if larger text leaves too little room for four labels. */
 @container (max-width: 17.5rem) {
     .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 35rem) {
-    .cover img, .more-preview img { aspect-ratio: 1.5227; }
+    .project-cover img { aspect-ratio: 1.5227; }
 }
 
-/* About uses two columns on wide screens. */
+/* 09  About, experience and education */
 .profile-intro {
     display: grid;
     grid-template-columns: minmax(0, 52fr) minmax(0, 40fr);
     gap: 8%;
     align-items: start;
 }
-.lead {
+.profile-description {
     max-width: 43ch;
     margin: var(--intro-gap) 0 2rem;
     font-size: var(--intro-size);
     line-height: 1.45;
 }
 
-/* The picture tilts inside its column. The heart is purely decorative. */
 .profile-photo {
     width: min(85%, 32rem);
     justify-self: center;
@@ -1008,29 +853,27 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     transform: rotate(9deg);
 }
 
-/* Retain the date column and sticky heading for the work history. */
-.story-row { padding-block: var(--section-inset); overflow-wrap: anywhere; }
+.about-section { padding-block: var(--section-inset); overflow-wrap: anywhere; }
 .profile-grid {
     display: grid;
     grid-template-columns: minmax(0, 34fr) minmax(0, 61fr);
     gap: 5%;
     align-items: start;
 }
-.story-row h2 {
+.about-section h2 {
     display: flex;
     align-items: center;
     gap: .2em;
-    font: 800 var(--section-title-size)/1.05 var(--display);
+    font: 800 var(--section-title-size)/1.05 var(--heading-font);
     letter-spacing: -.045em;
 }
-/* The small pixel icons echo the envelope at the end of the page. */
-.story-row h2 img { flex: none; width: .9em; }
+.about-section h2 img { flex: none; width: .9em; }
 /* Keep the section name in view beside the longer work history. */
 @media (min-width: 74.01rem) and (min-height: 30rem) {
     .profile-grid h2 { position: sticky; top: 3rem; }
 }
-.story-row h3 {
-    font: 700 var(--subheading-size)/1.15 var(--display);
+.about-section h3 {
+    font: 700 var(--subheading-size)/1.15 var(--heading-font);
     letter-spacing: -.03em;
     margin-bottom: .65rem;
 }
@@ -1040,7 +883,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     line-height: 1.45;
 }
 
-/* The date stays next to its role, separate from the job description. */
 .timeline li {
     display: grid;
     grid-template-columns: minmax(0, 32fr) minmax(0, 62fr);
@@ -1060,19 +902,16 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 .dates time, .dates .present { display: inline-block; }
 .present { background: linear-gradient(transparent 64%, var(--lilac) 64% 88%, transparent 88%); }
 
-/* Read the two degrees side by side, with dates above school names. */
 .degrees {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: clamp(1.5rem, 2.25vw, 2.25rem);
     margin-top: clamp(2.75rem, 4.5vw, 5rem);
 }
-/* Keep a full degree together when the type grows. */
-.degrees { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .degrees li { padding-top: 1.625rem; border-top: 1px solid var(--ink); }
 .degrees .dates { margin-bottom: 1.25rem; }
 .degrees h3 + p { max-width: 44ch; }
 
-/* Give the work history the full width on tablets. */
 @media (max-width: 74rem) {
     .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
 }
@@ -1080,31 +919,29 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .degrees .dates { font-size: 1rem; }
 }
 
-/* On phones the artwork follows the CV, then each entry gets its own row. */
 @media (max-width: 46rem) {
     .profile-intro, .timeline li, .degrees { grid-template-columns: minmax(0, 1fr); }
     .profile-intro { max-width: 31rem; gap: 2.5rem; text-align: center; }
     .profile-grid { gap: 2.25rem; }
-    .lead { margin-inline: auto; margin-bottom: 1.5rem; text-wrap: balance; }
+    .profile-description { margin-inline: auto; margin-bottom: 1.5rem; text-wrap: balance; }
     .profile-photo { width: min(80%, 22rem); }
     .timeline li { gap: .625rem; }
     .timeline li + li { margin-top: 1.75rem; padding-top: 1.75rem; }
     .dates { font-size: 1rem; }
-    .story-row h3 { margin-bottom: .5rem; }
-    .story-row .wrap { container-type: inline-size; }
+    .about-section h3 { margin-bottom: .5rem; }
+    .about-section .container { container-type: inline-size; }
     .degrees { margin-top: 2.25rem; gap: 1.75rem; }
     .degrees li { padding-top: 1.5rem; }
     .degrees .dates { margin-bottom: .625rem; }
 }
-/* When large text leaves little space, fit long names to the content width. */
 @container (max-width: 15rem) {
-    .story-row h2 { font-size: 15cqw; }
-    .story-row h3 { font-size: 13cqw; }
+    .about-section h2 { font-size: 15cqw; }
+    .about-section h3 { font-size: 13cqw; }
     .timeline { font-size: 1rem; }
 }
 
-/* Each skill illustration straddles the top edge of its card. */
-#skills .wrap { container-type: inline-size; }
+/* 10  Skills */
+#skills .container { container-type: inline-size; }
 #skills-title {
     display: block;
     text-align: center;
@@ -1133,6 +970,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .skill-groups > div:nth-child(2) { background: #ffdeec; }
 .skill-groups > div:last-child { background: #e7e6ff; }
+/* Half of each icon sits above the card edge. */
 .skill-groups img {
     width: min(100%, var(--icon-size));
     height: var(--icon-size);
@@ -1144,7 +982,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     line-height: 1.1;
     margin: 0 0 1.125rem;
 }
-/* Keep each skill together when the list wraps onto a new line. */
 .skill-groups ul {
     font-size: var(--support-size);
     line-height: 1.55;
@@ -1156,7 +993,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 .skill-groups li { display: inline-block; max-width: 100%; }
 .skill-groups li:not(:last-child)::after { content: ","; }
 
-/* Give each group its own row on narrow screens or with enlarged text. */
 @container (max-width: 45rem) {
     .skills-intro { font-size: clamp(.9375rem, 4.25cqw, 1rem); }
     .skill-groups { grid-template-columns: minmax(0, 1fr); }
@@ -1165,11 +1001,10 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .skill-groups img { margin-bottom: .5rem; }
 }
 
-/* Contact brings the shared letter and all three links into one screen. */
-.contact .signoff { border-radius: 0; }
-.contact .signoff > .wrap {
-    min-height: calc(100vh - var(--bar));
-    min-height: calc(100dvh - var(--bar));
+/* 11  Contact */
+.contact-page .contact-section { border-radius: 0; }
+.contact-page .contact-section > .container {
+    min-height: calc(var(--screen-height) - var(--header-height));
 }
 .contact-layout {
     display: grid;
@@ -1187,7 +1022,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     line-height: 1.45;
     text-wrap: balance;
 }
-/* Leave space for touch and align the three labels beside equal-width icons. */
 .contact-links {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1201,15 +1035,14 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 .contact-links .text-link { gap: .625em; }
 .contact-links svg { width: 1em; height: 1em; flex: none; fill: currentColor; }
 
-/* The caption is part of the envelope control. It disappears on opening. */
-.contact .read {
+.contact-page .letter-label {
     margin: .625rem auto 0;
     font-size: var(--support-size);
     font-weight: 500;
 }
-.contact summary:focus-visible .read::after { transform: scaleX(1); }
+.contact-page summary:focus-visible .letter-label::after { transform: scaleX(1); }
 @media (hover: hover) {
-    .contact summary:hover .read::after { transform: scaleX(1); }
+    .contact-page summary:hover .letter-label::after { transform: scaleX(1); }
 }
 @media (max-width: 54rem) and (orientation: portrait), (max-width: 43rem) {
     .contact-layout {
@@ -1220,38 +1053,37 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     }
     .contact-copy p { margin-block: var(--intro-gap); }
     .contact-links { font-size: clamp(1.25rem, 5.75vw, 1.75rem); }
-    .contact .envelope { height: min(55vw, 24vh, 19rem); }
-    .contact .read { margin-top: .5rem; }
+    .contact-page .envelope { height: min(55vw, 24vh, 19rem); }
+    .contact-page .letter-label { margin-top: .5rem; }
 }
 @media (max-width: 35rem) {
-    .contact .envelope { height: min(53vw, 24vh); }
-    .contact .credits { gap: .5rem; }
+    .contact-page .envelope { height: min(53vw, 24vh); }
+    .contact-page .footer-bar { gap: .5rem; }
 }
 
-/* On a narrow screen, keep the text readable and let the images move below it. */
+/* 12  Responsive navigation and home layouts */
 @media (max-width: 53.99rem) {
     body { font-size: 1rem; line-height: 1.5; }
     h2 { font-size: 2rem; }
     h3 { font-size: 1.375rem; }
     .city { font-size: 1.0625rem; }
-    .action { font-size: 1rem; min-height: 3rem; }
-    .hero .action { margin-top: 1.5rem; min-width: min(100%, 9.875rem); }
+    .button { font-size: 1rem; min-height: 3rem; }
+    .hero .button { margin-top: 1.5rem; min-width: min(100%, 9.875rem); }
     nav { gap: 1.25rem; }
 }
 @media (max-width: 43rem) {
     :root {
-        --bar: 4.5rem;
+        --header-height: 4.5rem;
         --page-start: 4rem;
         --filter-space: 1.5rem;
     }
-    .wrap { width: calc(100% - 2 * clamp(1rem,5.13vw,1.25rem)); }
-    /* Keep the logo and toggle aligned. Open the menu on the next row. */
-    .mast {
+    .container { width: calc(100% - 2 * clamp(1rem, 5.13vw, 1.25rem)); }
+    .header-inner {
         display: grid;
         grid-template-columns: 1fr auto;
-        grid-template-rows: var(--bar);
+        grid-template-rows: var(--header-height);
     }
-    .signature { justify-self: start; }
+    .logo-link { justify-self: start; }
     .site-logo { width: 2.1rem; }
     .menu-toggle { display: block; }
     .menu-toggle summary {
@@ -1264,7 +1096,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     }
     .menu-toggle summary::-webkit-details-marker { display: none; }
 
-    /* Three lines become a close icon when the menu opens. */
     .menu-icon, .menu-icon::before, .menu-icon::after {
         display: block;
         width: 1.625rem;
@@ -1279,9 +1110,9 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .menu-toggle[open] .menu-icon::before { transform: rotate(45deg); }
     .menu-toggle[open] .menu-icon::after { transform: rotate(-45deg); }
 
-    /* The closed menu keeps its links out of the keyboard tab order. */
+    /* The mobile navigation follows the details element. Closing it hides the links from keyboard focus. */
     .menu-toggle:not([open]) + nav { display: none; }
-    .index header:has(.menu-toggle[open]) { background: #fff3f6; }
+    .home-page header:has(.menu-toggle[open]) { background: #fff3f6; }
     nav {
         grid-column: 1 / -1;
         flex-direction: column;
@@ -1295,13 +1126,11 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
         .menu-icon { forced-color-adjust: none; color: ButtonText; }
     }
 }
-/* Keep the face and the role apart on small laptops. */
 @media (max-width: 72rem) {
     .intro-copy { width: 44%; }
     .hero h1 { font-size: clamp(3.75rem, min(10vw, 19vh), 7.2rem); }
     .portrait { width: 59%; right: -3%; }
 }
-/* A tall screen has room for the portrait below the name. */
 @media (max-width: 43rem), (max-aspect-ratio: 4/5) {
     .intro-copy { width: 100%; padding-block: clamp(1.25rem, 5vh, 4rem) 0; }
     .hero h1 { font-size: clamp(3.5rem, 21vw, 8rem); line-height: .89; }
@@ -1309,7 +1138,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .portrait {
         position: static;
         flex: 1 0 0;
-        /* Keep the cutout clear of both rounded corners below it. */
         width: calc(100vw - 2 * var(--section-radius));
         height: 0;
         min-height: min(50vw, 18rem);
@@ -1320,11 +1148,10 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     }
     .scroll-link { display: none; }
 }
-/* Both home features use one centred image followed by the copy on phones. */
 @media (max-width: 53.99rem) and (min-height: 44.01rem), (max-width: 43rem) {
-    .bio, .invite, .selection { min-height: 0; }
-    .selection { padding-block: var(--section-inset); }
-    .spread {
+    .bio, .invite, .featured-projects { min-height: 0; }
+    .featured-projects { padding-block: var(--section-inset); }
+    .feature-layout {
         grid-template-columns: minmax(0, 1fr);
         justify-items: center;
         gap: 2rem;
@@ -1332,29 +1159,28 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
         max-width: 29rem;
         text-align: center;
     }
-    .spread img {
+    .feature-layout img {
         grid-area: 1 / 1;
         justify-self: center;
         width: min(84%, 20rem);
         max-height: none;
     }
-    .blurb, .invite .blurb { grid-area: 2 / 1; justify-self: center; }
+    .feature-copy, .invite .feature-copy { grid-area: 2 / 1; justify-self: center; }
     .headline { font-size: min(12vw, 4rem); margin-bottom: 1rem; }
-    .blurb p { font-size: var(--copy-size); text-wrap: balance; }
+    .feature-copy p { font-size: var(--copy-size); text-wrap: balance; }
 }
 @media (max-width: 23rem) and (max-height: 38rem) {
     .intro-copy { padding-top: 1.25rem; }
     .role { font-size: 1.25rem; }
     .portrait { margin-top: 1rem; }
 }
-/* Reduce the greeting on landscape phones to leave room for the button. */
 @media (min-width: 35rem) and (max-height: 35rem) {
-    .index { --bar: 4rem; }
+    .home-page { --header-height: 4rem; }
     .intro-copy { width: 51%; padding-block: .625rem 1rem; }
     .hero h1 { font-size: clamp(2.25rem, min(10.5vw, 12vh), 4rem); }
     .role { margin-top: .65rem; font-size: 1.25rem; }
     .city { margin-top: .25rem; font-size: 1rem; }
-    .hero .action { margin-top: .75rem; min-height: 2.75rem; }
+    .hero .button { margin-top: .75rem; min-height: 2.75rem; }
     .portrait {
         position: absolute;
         right: -3%;
@@ -1366,59 +1192,55 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     }
     .scroll-link { display: none; }
 }
-/* Short, wide screens have room for pictures beside the text. */
 @media (min-width: 43.01rem) and (max-height: 44rem) {
-    .spread, .selection { padding-block: max(1.5rem, 3vh); }
-    .spread { column-gap: 1.67vw; }
-    .spread img { max-height: 84vh; }
-    .blurb p { font-size: 1rem; }
+    .feature-layout, .featured-projects { padding-block: max(1.5rem, 3vh); }
+    .feature-layout { column-gap: 1.67vw; }
+    .feature-layout img { max-height: 84vh; }
+    .feature-copy { overflow-wrap: anywhere; }
+    .feature-copy p { font-size: 1rem; }
     .headline { margin-bottom: .5rem; }
-    .blurb { overflow-wrap: anywhere; }
-    .blurb .story-link { margin-top: .5rem; }
+    .feature-copy .text-link { margin-top: .5rem; }
     .note p:first-child { font-size: 1.5rem; }
 }
 @media (min-width: 54.01rem) and (max-height: 44rem) {
     .mailbox { padding-block: 1.5rem; }
-    .credits { padding-block: .5rem; gap: .125rem .5rem; }
+    .footer-bar { padding-block: .5rem; gap: .125rem .5rem; }
     .socials { gap: .5rem; }
 }
 @media (forced-colors: active) {
     .filters input:checked + label { outline: 2px solid Highlight; }
 }
 
-/* Select a game by its URL. Simple browsers can read all three in order. */
-/* Reserve enough room for a wrapped navigation bar at large text sizes. */
+/* 13  Game selection by URL fragment */
+/* Keep the site header visible when the browser jumps to a game or its cover. */
 .game-story, .game-story .case-cover { scroll-margin-top: max(100vh, 18rem); }
-/* The URL focuses an entire article. Only links and controls need a focus ring. */
 .game-story:focus, .game-story .case-cover:focus { outline: none; }
-.case-games .for-publishing, .case-games .for-work { display: none; }
+@supports not selector(:has(*)) {
+    .for-publishing, .for-work-space { display: none; }
+}
 @supports selector(:has(*)) {
-    /* Start with Summon Shapes. A link to a different project switches stories. */
+    /* Show one story and its matching skip link, recommendation and return link. */
+    /* A game stays active when either its article or its cover matches the URL fragment. */
     .game-story:not(#summon):not(:target, :has(.case-cover:target)),
+    .case-games:not(:has(#publishing:target, #publishing-top:target)) .for-publishing,
+    .case-games:not(:has(#work-space:target, #work-space-top:target)) .for-work-space,
     .case-games:has(#publishing:target, #work-space:target, .case-cover:target) :is(#summon, .for-summon) {
         display: none;
     }
 
-    /* Skip and return links must keep the selected project open. */
-    .case-games:has(#publishing:target, #publishing-top:target) .for-publishing,
-    .case-games:has(#work-space:target, #work-space-top:target) .for-work { display: inline-flex; }
     .case-games:has(#publishing:target, #publishing-top:target) { --accent: #d7edf4; }
     .case-games:has(#work-space:target, #work-space-top:target) { --accent: #ffe1d1; }
 }
 
-/* A shared layout gives each story its own cover colour. */
+/* 14  Project covers and case study layout */
 .case-games { --accent: #e8ddff; }
 .case-ai { --accent: #ffdfed; }
 .case-ux { --accent: #d6f4ef; }
-.case header, .case-cover { background: var(--accent); }
-.case main { overflow-wrap: anywhere; }
+.case-study header, .case-cover { background: var(--accent); }
+.case-study main { overflow-wrap: anywhere; }
 /* The navigation and cover share one visible screen on every project. */
-.case { --case-viewport: 100vh; }
-@supports (height: 100dvh) {
-    .case { --case-viewport: 100dvh; }
-}
 .case-grid {
-    --cover-space: calc(var(--case-viewport) - var(--bar));
+    --cover-space: calc(var(--screen-height) - var(--header-height));
     --cover-pad: min(8vh, 6rem);
     min-height: var(--cover-space);
     padding-block: var(--cover-pad);
@@ -1428,54 +1250,50 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     align-content: center;
 }
 /* Match the category and title to the top and bottom of the same image. */
-.case-name {
+.case-heading {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 1rem;
 }
 .case-category {
-    font: 700 clamp(1.25rem, 2vw, 2rem)/1.2 var(--display);
+    font: 700 clamp(1.25rem, 2vw, 2rem)/1.2 var(--heading-font);
 }
 @media (min-width: 54rem), (min-width: 35rem) and (orientation: landscape) {
-    .case h1 { font-size: min(var(--title-size), 7.78vw, max(2rem, 20dvh)); }
-    /* Align the visible lettering and the bottom of the stripe with the image. */
+    .case-study h1 { font-size: min(var(--title-size), 7.78vw, max(2rem, 20dvh)); }
     .case-category { text-box: trim-start cap alphabetic; padding-top: .09em; }
-    .case h1 .highlight {
+    .case-study h1 .highlight {
         background-image: linear-gradient(transparent 76%, var(--stripe, var(--lilac)) 76%);
     }
 }
 
-/* Match the title stripe to each cover without changing the other headings. */
 #summon-name { --stripe: #c3a1ff; }
 #publishing-name { --stripe: #8fcbea; }
 #work-space-name { --stripe: #ffae77; }
-.case-ai .case-name { --stripe: #ff9fc7; }
-.case-ux .case-name { --stripe: #80dbce; }
-.case h1 { margin-left: -.035em; }
-.case h1 span { display: block; width: fit-content; }
+.case-ai .case-heading { --stripe: #ff9fc7; }
+.case-ux .case-heading { --stripe: #80dbce; }
+.case-study h1 { margin-left: -.035em; }
+.case-study h1 span { display: block; width: fit-content; }
 
-/* These are static studio mockups made with the original artwork and screens. */
-.case-art {
+.case-image {
     align-self: start;
     overflow: hidden;
     width: 100%;
     aspect-ratio: 5 / 4;
     max-height: calc(var(--cover-space) - 2 * var(--cover-pad));
 }
-.case-art img { height: 100%; object-fit: cover; }
-#publishing-name .series {
+.case-image img { height: 100%; object-fit: cover; }
+#publishing-name .series-name {
     font-size: .48em;
     line-height: 1.15;
     margin-bottom: .2em;
     letter-spacing: -.025em;
 }
-/* The overview starts on a white page with rounded top corners. */
 .overview {
     position: relative;
     padding-top: var(--section-inset);
 }
-.overview .wrap, .chapter-copy { max-width: 69rem; margin-inline: auto; }
+.overview .container, .chapter-copy { max-width: 69rem; margin-inline: auto; }
 .overview h2 {
     max-width: 20ch;
     margin-block: 1.5rem 3rem;
@@ -1501,27 +1319,29 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     text-transform: uppercase;
     color: #595260;
 }
-.brief .action { margin-top: 1.75rem; }
+.brief .button { margin-top: 1.75rem; }
 .brief dl { margin: 0; border-left: 1px solid; padding-left: 2.5rem; }
 .brief dt { font-weight: 700; }
 .brief dd { margin: .25rem 0 0; }
 .brief dt:not(:first-child) { margin-top: 1.25rem; }
 
-/* A short heading and a paragraph introduce each design decision. */
 .chapter { margin-block: var(--section-gap); }
 .chapter-copy { grid-template-columns: 38% 55%; }
+.chapter-copy a { margin-top: 1rem; }
 .chapter h2 { font-size: var(--chapter-title-size); line-height: 1.05; letter-spacing: -.03em; }
 .chapter figure { margin: 0; }
 .chapter figcaption { font-size: 1rem; margin-top: 1rem; }
 .chapter .chapter-copy + * { margin-top: var(--content-gap); }
 .image-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 
-/* Display the game symbols on a dark background with text labels. */
-.shape-key {
-    margin: 0;
-    padding: clamp(2rem, 6vw, 6rem) 4%;
-    list-style: none;
+/* 15  Game icons and room controls */
+.shape-key, .room-controls {
     display: grid;
+    margin: 0;
+    list-style: none;
+}
+.shape-key {
+    padding: clamp(2rem, 6vw, 6rem) 4%;
     grid-template-columns: repeat(3, 1fr);
     gap: 2.5rem;
     background: #100f28;
@@ -1530,30 +1350,42 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .shape-key img { width: 4.25rem; height: 4.25rem; object-fit: contain; margin: 0 auto 1.5rem; }
 .shape-key h3 { font-size: var(--subheading-size); margin-bottom: .5rem; }
-.shape-key p, .sequence p { font-size: var(--support-size); }
+.shape-key p, .room-controls p { font-size: var(--support-size); }
 .case-games .image-pair img { background: #100f28; }
 
-/* Three short stages explain the launch and the room's controls. */
-.sequence {
-    display: grid;
+.room-controls {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
-    margin: 0;
     padding: clamp(2rem, 5vw, 5rem);
-    list-style: none;
     background: var(--accent);
 }
-.sequence li { border-top: 1px solid; padding-top: 1.5rem; }
-.sequence h3 { font-size: var(--subheading-size); margin-bottom: .75rem; }
-.chapter-copy a { margin-top: 1rem; }
+.room-controls li { min-width: 0; }
+.room-controls h3 { font-size: var(--subheading-size); margin-bottom: .75rem; }
 
-/* Pair the vertical assistant screenshot with its design decisions. */
+.play-pair img { aspect-ratio: 16 / 9; object-fit: cover; object-position: bottom; }
+.play-pair figcaption { max-width: 62ch; }
+
+/* Direct attention to different objects in the same game screenshot. */
+.room-detail {
+    aspect-ratio: 1.55;
+    margin-bottom: 1.25rem;
+    background: url("assets/projects/work-space/daily-tasks.webp") no-repeat;
+}
+.room-desk { background-size: 342%; background-position: 68% 80%; }
+.room-cupboard { background-size: 300%; background-position: 6% 79%; }
+.room-phone {
+    background-image: url("assets/projects/work-space/messages.webp");
+    background-size: 330%;
+    background-position: 49.8% 12%;
+}
+
+/* 16  Signal Atlas and Chrono Access */
 .assistant-view {
     display: grid;
     grid-template-columns: 38% 50%;
     justify-content: space-between;
     align-items: center;
-    background: var(--wash);
+    background: var(--soft-pink);
     padding: clamp(1.5rem, 6vw, 6rem);
     gap: 1.5rem;
 }
@@ -1562,7 +1394,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 .assistant-view p { font-size: var(--copy-size); }
 .assistant-view p + h3 { margin-top: 2rem; }
 
-/* Keep the artwork, its detail views and any captions in the same order. */
 .route-board, .analytics-board {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1574,18 +1405,17 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     place-items: center;
     padding: 8%;
 }
-.route-board .in-hand {
+.route-board .route-preview {
     grid-area: 1 / 2 / 3 / 3;
     height: 100%;
     object-fit: cover;
 }
 .route-detail { background: #c3d8fc; }
 .route-detail + .route-detail { background: #71d6c9; }
-.route-detail img, .analytics-board img, .report-pair img, .assistant-view img {
+.route-detail img, .analytics-board img, .report-pair img {
     box-shadow: 0 1.25rem 3rem -1.25rem #10235052;
 }
 
-/* Present the dashboard alongside the exact chart and list the team reads. */
 .analytics-board { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
 .dashboard-stage {
     grid-row: span 2;
@@ -1598,18 +1428,17 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .chart-stage { background: #f660a1; }
 .post-stage { background: #231a25; }
-.case-ai .full-screen {
+.case-ai .image-link {
     display: block;
     width: 100%;
     cursor: zoom-in;
 }
-.post-stage .full-screen { max-width: 20rem; }
+.post-stage .image-link { max-width: 20rem; }
 .report-pair, .play-pair { align-items: start; }
 .report-pair img { border: 1px solid #c3cacf; }
 .report-pair figure + figure { padding-top: 7%; }
 .assistant-view img { box-shadow: 0 1rem 2.5rem #56213c21; }
 
-/* Put the two report forms on matching panels so readers can compare them. */
 .comparison figure {
     display: grid;
     justify-items: center;
@@ -1627,14 +1456,13 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .comparison figcaption { text-align: center; }
 
-/* Four screens follow a rising and falling transit line in reading order. */
 .report-steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: start;
     gap: 3.5%;
     padding: 5% 6% 6%;
-    background: #5659bc url("assets/studio/transit.svg") center / cover no-repeat;
+    background: #5659bc url("assets/projects/chrono-access/transit-line.svg") center / cover no-repeat;
 }
 .report-steps img {
     box-shadow: 0 1.5rem 2.5rem -1rem #1e195a73;
@@ -1643,26 +1471,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 .report-steps img:nth-child(3) { margin-top: 32%; }
 .report-steps img:nth-child(4) { margin-top: 48%; }
 
-/* The crop removes the desktop window bar and preserves the game interface. */
-.play-pair img { aspect-ratio: 16 / 9; object-fit: cover; object-position: bottom; }
-.play-pair figcaption { max-width: 62ch; }
-
-/* Direct attention to different objects in the same game screenshot. */
-.room li { min-width: 0; padding-top: 0; border: 0; }
-.room-detail {
-    aspect-ratio: 1.55;
-    margin-bottom: 1.25rem;
-    background: url("assets/studio/daily-tasks.webp") no-repeat;
-}
-.desk { background-size: 342%; background-position: 68% 80%; }
-.cupboard { background-size: 300%; background-position: 6% 79%; }
-.phone {
-    background-image: url("assets/studio/messages.webp");
-    background-size: 330%;
-    background-position: 49.8% 12%;
-}
-
-/* One shared baseline makes the account figures easy to compare. */
+/* 17  Black Flag channel and videos */
 .channel-stats {
     margin-top: var(--section-gap);
     padding: clamp(1.25rem, 5vw, 5rem);
@@ -1698,7 +1507,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 .channel-stats dt, .video-row dt { font-size: var(--support-size); }
 .channel-stats dd {
     margin: 0;
-    font: 700 min(7vw, 6.25rem)/1 var(--display);
+    font: 700 min(7vw, 6.25rem)/1 var(--heading-font);
     letter-spacing: -.035em;
 }
 @media (max-width: 43rem) {
@@ -1709,16 +1518,21 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .channel-stats dd { font-size: min(8.5vw, 2.5rem); }
 }
 
-/* All three publishing panels share the same .wrap width. */
-.event-film video { display: block; width: 100%; height: auto; }
+/* Show the linked poster by default. The matching HTML media condition defers video loading. */
+.event-film video { display: none; width: 100%; height: auto; }
 .event-film figcaption { text-align: right; }
-.recap-still { display: none; }
-@media (prefers-reduced-motion: reduce) {
-    .event-film video { display: none; }
-    .recap-still { display: block; }
+.recap-still { display: block; position: relative; }
+.recap-still::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: #000b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3v18l14-9z' fill='white'/%3E%3C/svg%3E") center / 45% no-repeat;
 }
 
-/* Align metrics across the selected videos. */
 .chapter .video-review {
     padding: clamp(1.25rem, 5vw, 5rem);
     background: var(--accent);
@@ -1742,7 +1556,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 .video-row a { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); }
 .video-row img { width: min(37%, 14rem); aspect-ratio: 16 / 9; object-fit: cover; }
 .video-row .text-link {
-    font: 700 var(--card-title-size)/1.2 var(--display);
+    font: 700 var(--card-title-size)/1.2 var(--heading-font);
     letter-spacing: -.02em;
     gap: .4em;
 }
@@ -1755,7 +1569,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .video-row dd {
     margin: .25rem 0 0;
-    font: 700 clamp(1.75rem, 3.25vw, 3.5rem)/1.1 var(--display);
+    font: 700 clamp(1.75rem, 3.25vw, 3.5rem)/1.1 var(--heading-font);
     font-variant-numeric: tabular-nums;
     letter-spacing: -.025em;
 }
@@ -1783,15 +1597,15 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 @media (max-width: 36rem) {
     .route-board, .analytics-board { grid-template-columns: minmax(0, 1fr); }
-    .route-board .in-hand, .dashboard-stage { grid-area: 1 / 1; }
-    .route-board .in-hand { height: auto; }
-    .post-stage .full-screen { max-width: none; }
+    .route-board .route-preview, .dashboard-stage { grid-area: 1 / 1; }
+    .route-board .route-preview { height: auto; }
+    .post-stage .image-link { max-width: none; }
     .report-steps { gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
     .report-steps img:nth-child(n) { width: min(88%, 20rem); margin: 0 auto; }
 }
 
-/* End each case with three other projects. Each card has one keyboard stop. */
-.more-projects .wrap {
+/* 18  Related projects */
+.more-projects .container {
     border-top: 1px solid var(--ink);
     padding-block: var(--content-gap) var(--section-inset);
 }
@@ -1804,56 +1618,22 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1rem, 1.4vw, 1.5rem);
 }
-.more-card {
-    display: block;
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 400;
-}
-.more-preview { overflow: hidden; }
-/* Keep the arrow at the right edge, separate from the title underline. */
+.more-card { display: block; font-weight: 400; }
 .more-card h3 {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: .5em;
     margin-block: clamp(.875rem, 1.1vw, 1.25rem) .25rem;
-    font-size: var(--card-title-size);
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -.015em;
 }
 
-.more-card h3::after {
-    content: "";
-    font-size: .8em;
-}
+.more-card h3::after { content: ""; }
 
-/* Keep the arrow inside the card as it travels up and to the right. */
-.gallery-arrow, .more-card h3::after { margin-right: 3px; }
-
-/* Zoom the project covers without resizing the frames. */
-@media (prefers-reduced-motion: no-preference) {
-    .cover img, .more-preview img {
-        transition: transform 420ms cubic-bezier(.22, .61, .36, 1);
-    }
-    .more-card:focus-visible img,
-    main:has(#all:checked) .project-card:has(:focus-visible) .cover img {
-        transform: scale(1.025);
-    }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .more-card:hover img,
-    main:has(#all:checked) .project-card:hover .cover img {
-        transform: scale(1.025);
-    }
-}
-/* Stack the links on narrow screens so each cover stays large enough to see. */
 @media (max-width: 47.99rem) {
     .more-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 
-/* On phones the full title comes first, then the image uses the remaining room. */
+/* 19  Small-screen case studies */
 @media (max-width: 53.99rem) and (orientation: portrait), (max-width: 34.99rem) {
     .case-grid {
         --cover-pad: min(4vh, 2rem);
@@ -1862,14 +1642,14 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
         grid-template-rows: auto minmax(0, auto);
         gap: var(--content-gap);
     }
-    .case-art {
+    .case-image {
         width: min(100%, 40rem);
         max-height: 100%;
         justify-self: center;
     }
 }
 @media (max-width: 53.99rem) {
-    .brief, .chapter-copy, .image-pair, .shape-key, .sequence, .assistant-view {
+    .brief, .chapter-copy, .image-pair, .shape-key, .room-controls, .assistant-view {
         grid-template-columns: minmax(0, 1fr);
     }
     .brief dl { padding-left: 1.25rem; }
@@ -1877,7 +1657,111 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .comparison img { width: 100%; max-width: 18rem; max-height: none; }
     .comparison figure { padding: 1.5rem 1rem; }
 }
-/* On tablets, let short names fit on one line above a centred preview. */
 @media (min-width: 35rem) and (max-width: 53.99rem) and (orientation: portrait) {
-    .case h1 span.highlight { display: inline; }
+    .case-study h1 span.highlight { display: inline; }
+}
+
+/* 20  Desktop motion. Match the video source conditions in the HTML. */
+@media screen and (min-width: 54rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Smooth scrolling is limited to in-page navigation. */
+    html:has(#about:target, #top:target, .case-cover:target) { scroll-behavior: smooth; }
+
+    /* Fade the page content in over 340 ms while keeping the navigation steady. */
+    .hero-layout, .profile-intro, .project-heading, .project-filters,
+    .project-grid, .case-grid, .contact-layout {
+        animation: page-enter 340ms ease-out;
+    }
+
+    /* Scrolling in either direction drives the animation. Focused sections stay fully visible. */
+    @supports (animation-timeline: view()) and (animation-range: entry-crossing 0% exit-crossing 100%) {
+        :where(.feature-layout > *, .section-heading, .home-card, .about-section > .container,
+               .project-card, .overview > .container, .chapter-copy, .more-card,
+               .mailbox):not(:focus-within) {
+            animation: section-pass linear both;
+            animation-timeline: view();
+        }
+    }
+
+    /* Draw the underline from the left and let the arrow move independently. */
+    .link-text::after { transition: transform 280ms ease-out; }
+
+    .arrow, .more-card h3::after { transition: translate 240ms ease-out; }
+    a:is(:hover, :focus-visible) .arrow, .more-card:is(:hover, :focus-visible) h3::after {
+        translate: var(--arrow-shift, 3px -3px);
+    }
+
+    /* The text and button fill change colour together. */
+    @media (forced-colors: none) {
+        @supports (background-clip: text) {
+            .button:not(.home-card *) {
+                background-image:
+                    linear-gradient(to right, var(--paper) 50%, var(--ink) 50%),
+                    linear-gradient(to right, var(--ink) 50%, transparent 50%);
+                background-size: 200% 100%;
+                background-repeat: no-repeat;
+                background-origin: border-box;
+                background-clip: text, border-box;
+                color: transparent;
+                /* Finish with solid black to avoid a hairline at fractional zoom. */
+                transition: background-position 280ms ease-out,
+                    background-color 0s var(--fill-delay, 0s);
+            }
+            .button .arrow-right {
+                color: var(--button-text);
+                transition: translate 240ms ease-out, color 0s 25ms;
+            }
+            .button:hover .arrow-right, .project-link:focus-visible .arrow-right {
+                transition-delay: 0s, 185ms;
+            }
+        }
+    }
+
+    /* Enlarge the card or letter without shifting nearby content. */
+    .home-card, .letter[open], .envelope {
+        transition: transform 200ms ease-out;
+    }
+    .home-card:hover, .home-card:focus-within,
+    .letter[open]:hover, .letter[open]:focus-within,
+    .letter summary:hover .envelope, .letter summary:focus-visible .envelope {
+        transform: scale(1.03);
+    }
+
+    /* Play the 3D previews over their still images. */
+    .games-preview {
+        --preview-frames: url("assets/home/previews/handheld-frames.webp");
+    }
+    .ai-preview {
+        --preview-frames: url("assets/home/previews/robot-frames.webp");
+    }
+    .ux-preview {
+        --preview-frames: url("assets/home/previews/cursor-frames.webp");
+    }
+
+    .home-card:hover .card-media::after,
+    .home-card:focus-within .card-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--preview-frames);
+        background-size: 900% 800%;
+        /* Read 9 frames per row, then move down through all 8 rows in 3 seconds. */
+        animation: sprite-columns 375ms steps(9, jump-none) 8, sprite-rows 3s steps(8, jump-none),
+                   show-preview 3s both;
+    }
+
+    /* Swap the static SVG for the looping envelope video on eligible desktops. */
+    .envelope img { display: none; }
+    .envelope video { display: block; }
+    .pixel-hand { animation: point-right .85s ease-in-out infinite alternate; }
+    .letter[open] { animation: unfold 240ms ease-out; }
+
+    .event-film video { display: block; }
+    .recap-still { display: none; }
+
+    /* Zoom the image inside its fixed frame on hover or keyboard focus. */
+    .project-cover img { transition: transform 420ms cubic-bezier(.22, .61, .36, 1); }
+    .more-card:is(:hover, :focus-visible) img,
+    main:has(#all:checked) .project-card:is(:hover, :has(:focus-visible)) .project-cover img {
+        transform: scale(1.025);
+    }
 }

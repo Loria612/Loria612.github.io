@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signal Atlas | Suyi Liu, Game UI and Interaction Designer</title>
+    <link rel="icon" href="assets/shared/suyi-liu-logo.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="case-study case-ai" id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+        <div class="container header-inner">
+            <a class="logo-link" href="index.html">
+                <img class="site-logo" src="assets/shared/suyi-liu-logo.svg" width="460" height="320" alt="Suyi Liu home">
+            </a>
+            <!-- On small screens, this toggle controls the nav directly below it (CSS 12). -->
+            <details class="menu-toggle">
+                <summary aria-controls="main-nav">
+                    <span class="sr-only">Main menu</span>
+                    <span class="menu-icon" aria-hidden="true"></span>
+                </summary>
+            </details>
+            <nav id="main-nav" aria-label="Main">
+                <a href="index.html"><span class="link-text">Home</span></a>
+                <a href="about.html"><span class="link-text">About</span></a>
+                <a href="projects.html" aria-current="location">
+                    <span class="link-text">Projects</span>
+                </a>
+                <a href="contact.html"><span class="link-text">Contact</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- On wide screens the category and title align with the top and bottom of the cover (CSS 14). -->
+        <section class="case-cover" aria-labelledby="case-name">
+            <div class="container case-grid">
+                <div class="case-heading">
+                    <p class="case-category">AI product design</p>
+                    <h1 id="case-name">Signal <span class="highlight">Atlas</span></h1>
+                </div>
+                <div class="case-image">
+                    <img src="assets/projects/signal-atlas/cover.webp" width="1402" height="1122"
+                         alt="Signal Atlas on a laptop with the headline “What drove today’s views?”">
+                </div>
+            </div>
+        </section>
+
+        <!-- Project context and my role before the design walkthrough. -->
+        <section class="overview">
+            <div class="container">
+                <p class="eyebrow">Tencent Games · Social analytics</p>
+                <h2>From a spike in views to a single post</h2>
+                <div class="brief">
+                    <div>
+                        <p>Every morning, our team opened three reports to see which posts
+                            were driving views. I designed and built a dashboard that brings
+                            Bilibili, Douyin and RedNote together. Editors can trace a spike
+                            to a post and draft a report with AI.</p>
+                        <p class="project-tags">Product design · Data visualisation · AI</p>
+                    </div>
+                    <dl>
+                        <dt>My role</dt>
+                        <dd>Product definition, UX and implementation</dd>
+                        <dt>Users</dt>
+                        <dd>Game publishing and social media teams</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter container">
+            <div class="chapter-copy">
+                <h2>Start with the spike</h2>
+                <p>I put the channel totals above the trend line and the posts beside it.
+                    A teammate can pick a date range, spot a peak and check what went
+                    live that day without changing tabs.</p>
+            </div>
+            <figure>
+                <!-- Each preview links to the full image so readers can inspect the chart and post list. -->
+                <div class="analytics-board">
+                    <div class="dashboard-stage">
+                        <a class="image-link" href="assets/projects/signal-atlas/overview.webp">
+                            <img src="assets/projects/signal-atlas/overview.webp" width="2880" height="1880" loading="lazy"
+                                 alt="Channel totals, daily views and the posts published on the selected date.">
+                        </a>
+                    </div>
+                    <div class="chart-stage">
+                        <a class="image-link" href="assets/projects/signal-atlas/daily-views.webp">
+                            <img src="assets/projects/signal-atlas/daily-views.webp" width="1540" height="754" loading="lazy"
+                                 alt="Daily views peak at 42,000 on April 18.">
+                        </a>
+                    </div>
+                    <div class="post-stage">
+                        <a class="image-link" href="assets/projects/signal-atlas/top-posts.webp">
+                            <img src="assets/projects/signal-atlas/top-posts.webp" width="788" height="754" loading="lazy"
+                                 alt="The Midnight Harbor trailer accounts for 27,300 of the day’s 42,000 views.">
+                        </a>
+                    </div>
+                </div>
+                <figcaption>April 18 · Midnight Harbor trailer · 65% of daily views</figcaption>
+            </figure>
+        </section>
+
+        <section class="chapter container">
+            <div class="chapter-copy">
+                <h2>Check the post behind it</h2>
+                <p>A top-ten list makes popular posts easy to find. I paired it with a
+                    scatterplot so a quieter post with unusually strong engagement
+                    could still stand out. The sortable table lets the team check
+                    timing and paid promotion before drawing a conclusion.</p>
+            </div>
+            <!-- Compare the performance report with the posts behind the numbers. -->
+            <div class="image-pair report-pair">
+                <figure>
+                    <a class="image-link" href="assets/projects/signal-atlas/performance.webp">
+                        <img src="assets/projects/signal-atlas/performance.webp" width="2880" height="1880" loading="lazy"
+                             alt="A scatterplot of views and engagement beside the ten most viewed posts.">
+                    </a>
+                    <figcaption>Post performance · Reach and engagement</figcaption>
+                </figure>
+                <figure>
+                    <a class="image-link" href="assets/projects/signal-atlas/posts.webp">
+                        <img src="assets/projects/signal-atlas/posts.webp" width="2880" height="1880" loading="lazy"
+                             alt="A sortable library with publication dates, channel filters and paid promotion.">
+                    </a>
+                    <figcaption>Post library · Timing and promotion</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="chapter container">
+            <div class="chapter-copy">
+                <h2>Drafting the report</h2>
+                <p>I added an assistant to the dashboard to draft daily and weekly
+                    summaries using the selected channel, metric and date range. The
+                    editor checks the evidence and decides how to explain the change.</p>
+            </div>
+            <!-- The assistant screen sits beside notes on how the report is drafted. -->
+            <div class="assistant-view">
+                <figure>
+                    <a class="image-link" href="assets/projects/signal-atlas/assistant.webp">
+                        <img src="assets/projects/signal-atlas/assistant.webp" width="896" height="1392" loading="lazy"
+                             alt="Atlas Assistant links its draft to the daily view breakdown.">
+                    </a>
+                </figure>
+                <div>
+                    <h3>Checking for missing data</h3>
+                    <p>An empty cell in an import could make a post look as if nobody saw it.
+                        I added a preview step that distinguishes blanks from recorded zeroes
+                        and protects existing values before a report is drafted.</p>
+                    <h3>From prototype to daily use</h3>
+                    <p>The publishing team adopted Signal Atlas for daily reporting.
+                        I documented the workflow for handoff, including which checks still
+                        needed an editor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- These related projects reuse the gallery covers and link to the full case studies. -->
+        <section class="more-projects" aria-labelledby="more-atlas">
+            <div class="container">
+                <h2 class="headline" id="more-atlas">MORE <span>PROJECTS</span></h2>
+                <div class="more-grid">
+                    <a class="more-card" href="ux.html">
+                        <div class="project-cover">
+                            <img src="assets/projects/chrono-access/cover.webp" width="1800" height="1440"
+                                 loading="lazy" alt="">
+                        </div>
+                        <h3><span class="link-text">Chrono Access</span></h3>
+                        <p class="project-type">UX research and design</p>
+                    </a>
+                    <a class="more-card" href="games.html#publishing">
+                        <div class="project-cover">
+                            <img src="assets/projects/black-flag/cover.webp" width="1402" height="1122"
+                                 loading="lazy" alt="">
+                        </div>
+                        <h3><span class="link-text">Black Flag Resynced</span></h3>
+                        <p class="project-type">China publishing at Tencent</p>
+                    </a>
+                    <a class="more-card" href="games.html#work-space">
+                        <div class="project-cover">
+                            <img src="assets/projects/work-space/cover.webp" width="1402" height="1122"
+                                 loading="lazy" alt="">
+                        </div>
+                        <h3><span class="link-text">Work Space</span></h3>
+                        <p class="project-type">Game jam · Life simulation</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="contact-section">
+        <div class="container">
+            <div class="mailbox">
+                <div class="mail-intro">
+                    <p class="greeting">Trust<br>the AI?</p>
+                    <p class="mail-hint">
+                        <span>
+                            What would you check?
+                            <span class="tap-hint">Tap to open.</span>
+                            <span class="click-hint">Click to open.</span>
+                        </span>
+                        <img class="pixel-hand" src="assets/shared/pixel-hand.svg" width="64" height="48" alt="">
+                    </p>
+                    <p class="mail-open-hint">I’d love to hear your take.</p>
+                </div>
+
+                <!-- The same summary opens the envelope and closes the letter (CSS 07). -->
+                <details class="letter">
+                    <summary>
+                        <span class="letter-label sr-only">Open the envelope</span>
+                        <span class="envelope" aria-hidden="true">
+                            <video autoplay muted loop playsinline preload="none" width="864" height="600"
+                                   poster="assets/shared/envelope.svg">
+                                <source src="assets/shared/envelope.webm" type="video/webm"
+                                        media="screen and (min-width: 54rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)">
+                            </video>
+                            <img src="assets/shared/envelope.svg" alt="" width="720" height="500">
+                        </span>
+
+                        <span class="mail-close"><span class="sr-only">Close letter</span></span>
+                    </summary>
+
+                    <div class="note">
+                        <p>What would you check before sending an AI report?</p>
+                        <p>In Signal Atlas, I’d open the post behind the biggest spike.
+                            Which detail would you want to verify yourself?</p>
+                        <a class="text-link" href="mailto:suyiliu888@gmail.com">
+                            <span class="link-text">Reply to Suyi</span>
+                            <span class="arrow" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                </details>
+            </div>
+
+            <div class="footer-bar">
+                <p>© Suyi Liu 2026</p>
+                <div class="socials">
+                    <a href="mailto:suyiliu888@gmail.com"><span class="link-text">suyiliu888@gmail.com</span></a>
+                    <a href="https://ca.linkedin.com/in/suyi-liu-338559281"><span class="link-text">LinkedIn</span></a>
+                    <a href="https://loria6.itch.io"><span class="link-text">itch.io</span></a>
+                </div>
+                <a class="text-link" href="#top">
+                    <span class="link-text">Back to top</span>
+                    <span class="arrow arrow-up" aria-hidden="true"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
