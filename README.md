@@ -1,8 +1,8 @@
-# Suyi Liu · Game UI and Interaction Design
+# Suyi Liu · Product and Interaction Design
 
 [Visit the portfolio](https://loria612.github.io/) · [Browse all five projects](https://loria612.github.io/projects.html)
 
-I’m Suyi, a game UI and interaction designer based in Montréal. This portfolio brings together my work on game mechanics, publishing, AI tools and accessible transit. Each case study describes my role and shows the design decisions behind the finished work.
+I’m Suyi, a product and interaction designer based in Montréal. My projects span games, AI tools and accessible transit. Each case study shows what I contributed and how I made design decisions. If you’re hiring a designer or looking for a creative partner, [get in touch](https://loria612.github.io/contact.html).
 
 ## Run locally
 
