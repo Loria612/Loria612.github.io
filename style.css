@@ -248,18 +248,25 @@ a:focus-visible, .menu-toggle summary:focus-visible {
 
 /* 04  Site header */
 .about-page header, .projects-page header, .contact-page header { background: var(--soft-pink); }
-.header-inner, nav, .logo-link, nav a {
+.header-inner, nav, nav a, .brand {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
 }
-.header-inner { justify-content: space-between; min-height: var(--header-height); }
+.header-inner { position: relative; justify-content: flex-end; min-height: var(--header-height); }
 .header-inner a { min-height: 2.75rem; }
-.logo-link { min-width: 2.75rem; }
+/* One Home link has two click targets and one keyboard stop. */
+.brand {
+    position: absolute;
+    left: 0;
+    top: calc((var(--header-height) - 2.75rem) / 2);
+    width: 2.75rem;
+    height: 2.75rem;
+}
 .site-logo { width: 2.32rem; }
 .menu-toggle { display: none; }
 nav { gap: 2.25rem; }
-nav a { position: relative; justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
+nav a { justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
 
 /* 05  Home and shared buttons */
 /* The portrait and featured cards use display type. All three home sections
@@ -295,6 +302,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     letter-spacing: -.035em;
     margin-left: -.033em;
 }
+.role, .city { display: block; }
 .role {
     margin-top: 1.5rem;
     font: 700 clamp(1.375rem, 2.23vw, 2.375rem)/1.25 var(--heading-font);
@@ -389,11 +397,11 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     text-transform: uppercase;
     letter-spacing: .055em;
 }
-.home-page h2, .more-projects h2 {
+.home-page main h2, .more-projects h2 {
     font: 800 var(--section-title-size)/1 var(--heading-font);
     letter-spacing: -.045em;
 }
-.home-page h2 { font-size: var(--home-title-size); }
+.home-page main h2 { font-size: var(--home-title-size); }
 .headline { margin-bottom: 1.5rem; }
 /* A project can choose its own stripe. Other headings keep the site lilac. */
 .headline span, h1 .highlight, #skills-title .highlight {
@@ -1096,9 +1104,8 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
         grid-template-columns: 1fr auto;
         grid-template-rows: var(--header-height);
     }
-    .logo-link { justify-self: start; }
     .site-logo { width: 2.1rem; }
-    .menu-toggle { display: block; }
+    .menu-toggle { display: block; grid-area: 1 / 2; }
     .menu-toggle summary {
         display: grid;
         place-items: center;
@@ -1123,8 +1130,6 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .menu-toggle[open] .menu-icon::before { transform: rotate(45deg); }
     .menu-toggle[open] .menu-icon::after { transform: rotate(-45deg); }
 
-    /* The mobile navigation follows the details element. Closing it hides the links from keyboard focus. */
-    .menu-toggle:not([open]) + nav { display: none; }
     .home-page header:has(.menu-toggle[open]) { background: #fff3f6; }
     nav {
         grid-column: 1 / -1;
@@ -1135,6 +1140,22 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
         border-top: 1px solid currentColor;
     }
     nav a { justify-content: flex-start; min-height: 3rem; font-size: 1.25rem; }
+    /* With the menu closed, keep the Home logo and its accessible name. */
+    .menu-toggle:not([open]) + nav {
+        grid-area: 1 / 1;
+        justify-self: start;
+        padding: 0;
+        border: 0;
+    }
+    .menu-toggle:not([open]) + nav a:not(.logo-link) { display: none; }
+    .menu-toggle:not([open]) + nav .brand { position: static; }
+    .menu-toggle:not([open]) + nav .link-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
     @media (forced-colors: active) {
         .menu-icon { forced-color-adjust: none; color: ButtonText; }
     }
@@ -1224,31 +1245,14 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .filters input:checked + label { outline: 2px solid Highlight; }
 }
 
-/* 13  Game selection by URL fragment */
-/* Keep the site header visible when the browser jumps to a game or its cover. */
-.game-story, .game-story .case-cover { scroll-margin-top: max(100vh, 18rem); }
-.game-story:focus, .game-story .case-cover:focus { outline: none; }
-@supports not selector(:has(*)) {
-    .for-publishing, .for-work-space { display: none; }
-}
-@supports selector(:has(*)) {
-    /* Show one story and its matching skip link, recommendation and return link. */
-    /* A game stays active when either its article or its cover matches the URL fragment. */
-    .game-story:not(#summon):not(:target, :has(.case-cover:target)),
-    .case-games:not(:has(#publishing:target, #publishing-top:target)) .for-publishing,
-    .case-games:not(:has(#work-space:target, #work-space-top:target)) .for-work-space,
-    .case-games:has(#publishing:target, #work-space:target, .case-cover:target) :is(#summon, .for-summon) {
-        display: none;
-    }
-
-    .case-games:has(#publishing:target, #publishing-top:target) { --accent: #d7edf4; }
-    .case-games:has(#work-space:target, #work-space-top:target) { --accent: #ffe1d1; }
-}
-
-/* 14  Project covers and case study layout */
-.case-games { --accent: #e8ddff; }
+/* 13  Project colours */
+.case-summon { --accent: #e8ddff; }
+.case-publishing { --accent: #d7edf4; }
+.case-work-space { --accent: #ffe1d1; }
 .case-ai { --accent: #ffdfed; }
 .case-ux { --accent: #d6f4ef; }
+
+/* 14  Project covers and case study layout */
 .case-study header, .case-cover { background: var(--accent); }
 .case-study main { overflow-wrap: anywhere; }
 /* The navigation and cover share one visible screen on every project. */
@@ -1662,7 +1666,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 /* 20  Desktop motion. Match the video source conditions in the HTML. */
 @media screen and (min-width: 54rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     /* Smooth scrolling is limited to in-page navigation. */
-    html:has(#about:target, #top:target, .case-cover:target) { scroll-behavior: smooth; }
+    html:has(#about:target, #top:target) { scroll-behavior: smooth; }
 
     /* Fade the page content in over 340 ms while keeping the navigation steady. */
     .hero-layout, .profile-intro, .project-heading, .project-filters,

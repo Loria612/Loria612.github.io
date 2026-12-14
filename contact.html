@@ -12,9 +12,6 @@
 
     <header>
         <div class="container header-inner">
-            <a class="logo-link" href="index.html">
-                <img class="site-logo" src="assets/shared/suyi-liu-logo.svg" width="460" height="320" alt="Suyi Liu home">
-            </a>
             <!-- On small screens, this toggle controls the nav directly below it (CSS 12). -->
             <details class="menu-toggle">
                 <summary aria-controls="main-nav">
@@ -23,7 +20,12 @@
                 </summary>
             </details>
             <nav id="main-nav" aria-label="Main">
-                <a href="index.html"><span class="link-text">Home</span></a>
+                <a class="logo-link" href="index.html">
+                    <span class="brand">
+                        <img class="site-logo" src="assets/shared/suyi-liu-logo.svg" width="460" height="320" alt="Suyi Liu">
+                    </span>
+                    <span class="link-text">Home</span>
+                </a>
                 <a href="about.html"><span class="link-text">About</span></a>
                 <a href="projects.html"><span class="link-text">Projects</span></a>
                 <a href="contact.html" aria-current="page"><span class="link-text">Contact</span></a>
@@ -91,7 +93,7 @@
                         <p>What are you working on?</p>
                         <p>Tell me about your idea, your team or a tricky interaction.
                             A rough sketch is plenty to start a conversation.</p>
-                        <a class="text-link" href="mailto:suyiliu888@gmail.com">
+                        <a class="text-link" href="mailto:suyiliu888@gmail.com?subject=A%20project%20idea">
                             <span class="link-text">Reply to Suyi</span>
                             <span class="arrow" aria-hidden="true"></span>
                         </a>
