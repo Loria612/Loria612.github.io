@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="460" height="320" fill="#000000" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">SL</title>
+  <path id="S" d="M0 112A120 112 0 0 1 240 112H168L240 208A120 112 0 0 1 0 208H72Z"/>
+  <path id="L" d="M260 0H364V216H460V320H356A96 96 0 0 1 260 224Z"/>
+</svg>

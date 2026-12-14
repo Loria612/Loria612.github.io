@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signal Atlas | Suyi Liu, Game UI and Interaction Designer</title>
+    <!-- The browser tab and the header use the same SL logo. -->
+    <link rel="icon" href="assets/SL-spaced.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="case case-ai" id="top">
+    <!-- Skip repeated navigation when browsing with a keyboard. -->
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <!-- Site header. The same four links appear in the same order on every page. -->
+    <header>
+        <div class="wrap mast">
+            <!-- The logo links home. Its alt text names the destination for screen readers. -->
+            <a class="signature" href="index.html">
+                <img class="site-logo" src="assets/SL-spaced.svg" width="460" height="320"
+                     alt="Suyi Liu home">
+            </a>
+            <nav aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html" aria-current="location">Projects</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- The original interface is in Chinese. English captions explain each view. -->
+        <section class="case-cover" aria-labelledby="case-name">
+            <div class="wrap case-grid">
+                <div class="case-name">
+                    <p class="case-category">AI product design</p>
+                    <h1 id="case-name">Signal <span>Atlas</span></h1>
+                </div>
+                <div class="case-art">
+                    <img src="assets/atlas-entry.png" width="1845" height="1046"
+                         alt="The landing screen asks which of today’s numbers deserve attention.">
+                </div>
+            </div>
+        </section>
+
+        <!-- Give readers the publishing problem before showing the dashboard. -->
+        <section class="overview">
+            <div class="wrap">
+                <p class="eyebrow">Tencent Games · Social analytics</p>
+                <h2>What made that post take off?</h2>
+                <div class="brief">
+                    <div>
+                        <p>Every morning, our publishing team checked Bilibili, Douyin
+                            and Xiaohongshu. A spike in views meant opening three separate
+                            reports before we could even name the post. I proposed and built
+                            a workspace that connects the charts, the posts and an AI
+                            reporting assistant.</p>
+                        <p class="source-note">Signal Atlas is the portfolio name for this tool.
+                            The original Chinese interface uses the name AC DATA.</p>
+                    </div>
+                    <dl>
+                        <dt>My role</dt>
+                        <dd>Product definition, UX and implementation</dd>
+                        <dt>Users</dt>
+                        <dd>Game publishing and social media teams</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- The image links let visitors inspect each original at full resolution. -->
+        <section class="chapter wrap">
+            <div class="chapter-copy">
+                <h2>Start with the spike</h2>
+                <p>I put the channel totals above the trend line and the posts beside it.
+                    A teammate can pick a date range, spot a peak and check what went
+                    live that day without changing tabs.</p>
+            </div>
+            <figure class="product-view">
+                <img src="assets/atlas-trends.png" width="1846" height="1050" loading="lazy"
+                     alt="The Bilibili view shows one tall peak early in the period and a smaller peak near the end.">
+                <figcaption>
+                    <a class="text-link" href="assets/atlas-trends.png">
+                        <span class="link-text">Open Bilibili dashboard (PNG)</span> <span aria-hidden="true">↗</span>
+                    </a>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="chapter wrap">
+            <div class="chapter-copy">
+                <h2>Check the post behind it</h2>
+                <p>A top-ten list makes popular posts easy to find. I paired it with a
+                    scatterplot so a quieter post with unusually strong engagement
+                    could still stand out. The sortable table lets the team check
+                    timing and paid promotion before drawing a conclusion.</p>
+            </div>
+            <div class="image-pair">
+                <figure>
+                    <img src="assets/atlas-ranking.png" width="1850" height="1040" loading="lazy"
+                         alt="A scatterplot of individual posts beside a ranked list of ten posts.">
+                    <figcaption>
+                        <a class="text-link" href="assets/atlas-ranking.png">
+                            <span class="link-text">Open post comparison (PNG)</span> <span aria-hidden="true">↗</span>
+                        </a>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/atlas-posts.png" width="1849" height="1045" loading="lazy"
+                         alt="A table of post titles with platform filters and sortable metrics.">
+                    <figcaption>
+                        <a class="text-link" href="assets/atlas-posts.png">
+                            <span class="link-text">Open post table (PNG)</span> <span aria-hidden="true">↗</span>
+                        </a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Separate the tasks delegated to the assistant from decisions people make. -->
+        <section class="chapter wrap">
+            <div class="chapter-copy">
+                <h2>What should the AI write?</h2>
+                <p>Version three brought the reporting steps together. For version four,
+                    I added an assistant inside the dashboard. It drafts daily and weekly
+                    summaries using the selected channel, metric and date range. The
+                    editor checks the evidence and decides how to explain the change.</p>
+            </div>
+            <div class="assistant-view">
+                <figure>
+                    <img src="assets/atlas-assistant.png" width="560" height="828" loading="lazy"
+                         alt="The assistant offers starter questions about recent trends and individual posts.">
+                    <figcaption>
+                        <a class="text-link" href="assets/atlas-assistant.png">
+                            <span class="link-text">Open assistant (PNG)</span> <span aria-hidden="true">↗</span>
+                        </a>
+                    </figcaption>
+                </figure>
+                <div>
+                    <h3>A missing value is different from zero.</h3>
+                    <p>An empty cell in an import could make a post look as if nobody saw it.
+                        I added a preview step that distinguishes blanks from recorded zeroes
+                        and protects existing values before a report is drafted.</p>
+                    <h3>From prototype to daily use</h3>
+                    <p>By the fourth version, the team was using the product in daily operations.
+                        I documented the workflow for handoff, including which checks still
+                        needed an editor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- One normal link continues the tour. No automatic scrolling. -->
+        <aside class="next-case case-ux" aria-label="Next project">
+            <div class="wrap">
+                <div>
+                    <p class="eyebrow">Next project</p>
+                    <a class="text-link" href="ux.html">
+                        <span class="link-text">Chrono Access</span> <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <img src="assets/ux-cover.webp" width="1254" height="1254" alt="" loading="lazy">
+            </div>
+        </aside>
+    </main>
+
+    <!-- The browser opens and closes this letter without a script. -->
+    <footer class="signoff">
+        <div class="wrap">
+            <details class="letter">
+                <!-- The greeting and the picture form one keyboard-friendly control. -->
+                <summary>
+                    <span class="greeting">
+                        Hey,<br>Player 2!
+                        <span class="stamp">
+                            <span class="read">Open my note <span aria-hidden="true">+</span></span>
+                            <span class="close">Close my note <span aria-hidden="true">−</span></span>
+                        </span>
+                    </span>
+                    <img src="assets/player-mail.svg" alt="" width="720" height="500">
+                </summary>
+
+                <!-- Only the reply link opens the visitor's mail app. -->
+                <div class="note">
+                    <p>Which game taught you a move without saying a word?</p>
+                    <p>Was it a flash of light, a sound, or something else?
+                        I’d love to hear what tipped you off.</p>
+                    <a class="text-link" href="mailto:suyiliu888@gmail.com">
+                        <span class="link-text">Reply to Suyi</span> <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </details>
+
+            <!-- Keep the contact links available even when the note is closed. -->
+            <div class="credits">
+                <p>© Suyi Liu 2026</p>
+                <div class="socials">
+                    <a href="mailto:suyiliu888@gmail.com">suyiliu888@gmail.com</a>
+                    <a href="https://ca.linkedin.com/in/suyi-liu-338559281">LinkedIn</a>
+                    <a href="https://loria6.itch.io">itch.io</a>
+                </div>
+                <a class="text-link" href="#top">
+                    <span class="link-text">Back to top</span> <span aria-hidden="true">↑</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
