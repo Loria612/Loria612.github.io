@@ -1440,12 +1440,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
 }
 .chart-stage { background: #f660a1; }
 .post-stage { background: #231a25; }
-.case-ai .image-link {
-    display: block;
-    width: 100%;
-    cursor: zoom-in;
-}
-.post-stage .image-link { max-width: 20rem; }
+.post-stage img { max-width: 20rem; }
 .report-pair, .play-pair { align-items: start; }
 .report-pair img { border: 1px solid #c3cacf; }
 .report-pair figure + figure { padding-top: 7%; }
@@ -1603,7 +1598,7 @@ nav a { position: relative; justify-content: center; letter-spacing: -.01em; min
     .route-board, .analytics-board { grid-template-columns: minmax(0, 1fr); }
     .route-board .route-preview, .dashboard-stage { grid-area: 1 / 1; }
     .route-board .route-preview { height: auto; }
-    .post-stage .image-link { max-width: none; }
+    .post-stage img { max-width: none; }
     .report-steps { gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
     .report-steps img:nth-child(n) { width: min(88%, 20rem); margin: 0 auto; }
 }
