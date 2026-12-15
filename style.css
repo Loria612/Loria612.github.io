@@ -971,6 +971,15 @@ nav a { justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
 }
 
 /* 10  Skills */
+#skills {
+    min-height: var(--screen-height);
+    display: flex;
+    align-items: center;
+}
+/* Let the free space centre the cards, even on short laptop screens. */
+@media (min-width: 54rem) {
+    #skills { padding-block: 1.5rem; }
+}
 #skills .container { container-type: inline-size; }
 #skills-title {
     display: block;
