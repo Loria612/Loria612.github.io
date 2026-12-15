@@ -16,13 +16,13 @@ Download and extract the repository, then open [index.html](index.html) in a mod
 | [about.html](about.html) | Experience, education, skills and a downloadable CV |
 | [projects.html](projects.html) | The project gallery with filters for AI, Games and UI&UX |
 | [summon-shapes.html](summon-shapes.html) | Summon Shapes, a game about when to move and when to stand still |
-| [black-flag-resynced.html](black-flag-resynced.html) | Black Flag Resynced, the China publishing campaign and Bilibili World recap |
+| [black-flag-resynced.html](black-flag-resynced.html) | Black Flag Resynced, the China publishing campaign and photos from Bilibili World |
 | [work-space.html](work-space.html) | Work Space, a game about working and living in a single room |
 | [ai-product.html](ai-product.html) | Signal Atlas, a dashboard for tracing changes in social media activity to individual posts |
 | [ux.html](ux.html) | Chrono Access, a transit prototype for planning accessible routes and reporting barriers |
 | [contact.html](contact.html) | Email, social links and an interactive envelope |
 
-The [assets](assets/) folder groups images, videos and documents by page and project. Each project’s `cover.webp` appears in the gallery, its case study and related project links. Shared artwork lives in `assets/shared/`. The two local fonts and their licences are in `assets/fonts/`.
+The [assets](assets/) folder groups images, animation and documents by page and project. Each project’s `cover.webp` appears in the gallery, its case study and related project links. Shared artwork lives in `assets/shared/`. The two local fonts and their licences are in `assets/fonts/`.
 
 ## How the interactions work
 
@@ -32,5 +32,5 @@ All nine pages use [style.css](style.css). Its numbered sections connect the HTM
 - **Project filters · Section 08.** Selecting a category changes the checked radio button. CSS uses `:has()` and `:checked` to show matching projects with their descriptions.
 - **Case studies · Sections 13 and 14.** Each project has a separate HTML file with a unique page title. The five case studies share a layout and use different accent colours.
 - **Envelope and menu · Sections 07 and 12.** Native `<details>` and `<summary>` elements handle opening and closing with a tap, click or keyboard.
-- **Motion · Sections 02 and 20.** On desktop, cards animate on hover or keyboard focus. Phones and devices set to reduce motion use still artwork, including a transparent SVG envelope. The event recap loads when the reader presses play.
-- **Event video · Section 17.** On desktop the recap starts muted. Use the speaker control to hear the original song. English captions are included in the HTML so they also work when the page is opened offline.
+- **Motion · Sections 02 and 20.** On desktop, cards animate on hover or keyboard focus. Phones and devices set to reduce motion use still artwork, including a transparent SVG envelope.
+- **Event photos · Sections 14, 17 and 19.** The two Bilibili World photos appear side by side on wide screens and stack on phones. Both come from the [official Assassin’s Creed account on Bilibili](https://space.bilibili.com/3706989894962054).

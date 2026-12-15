@@ -94,8 +94,7 @@ body {
 
 img { display: block; width: 100%; height: auto; }
 
-img:not(.site-logo), .project-cover, .case-image,
-.card-media, .event-film video,
+img:not(.site-logo), .project-cover, .case-image, .card-media,
 .skill-groups > div, .shape-key, .room-controls, .room-detail, .channel-stats, .video-review,
 .route-board, .route-detail, .comparison figure, .report-steps,
 .analytics-board, .dashboard-stage, .chart-stage, .post-stage, .assistant-view {
@@ -1482,7 +1481,7 @@ nav a { justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
 .report-steps img:nth-child(3) { margin-top: 32%; }
 .report-steps img:nth-child(4) { margin-top: 48%; }
 
-/* 17  Black Flag channel and videos */
+/* 17  Black Flag channel, event photos and video statistics */
 .channel-stats {
     margin-top: var(--section-gap);
     padding: clamp(1.25rem, 5vw, 5rem);
@@ -1529,12 +1528,13 @@ nav a { justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
     .channel-stats dd { font-size: clamp(1rem, 8.5vw, 2.5rem); }
 }
 
-/* The manual player keeps the poster and captions on the page until a tap. */
-.event-film video { display: block; width: 100%; height: auto; }
-.event-film video::cue { font-size: clamp(1rem, 2.5vw, 2.5rem); }
-.event-film .recap-auto { display: none; }
-.event-film video:focus-within { outline: 3px solid var(--ink); outline-offset: 4px; }
-.event-film figcaption { text-align: right; }
+.case-publishing .image-pair time { white-space: nowrap; }
+.photo-credit {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    color: #425762;
+}
+.photo-credit a { text-decoration: underline; text-underline-offset: .18em; }
 
 .chapter .video-review {
     padding: clamp(1.25rem, 5vw, 5rem);
@@ -1756,9 +1756,6 @@ nav a { justify-content: center; letter-spacing: -.01em; min-width: 2.75rem; }
     .envelope video { display: block; }
     .pixel-hand { animation: point-right .85s ease-in-out infinite alternate; }
     .letter[open] { animation: unfold 240ms ease-out; }
-
-    .event-film .recap-auto { display: block; }
-    .event-film .recap-manual { display: none; }
 
     /* Zoom the image inside its fixed frame on hover or keyboard focus. */
     .project-cover img { transition: transform 420ms cubic-bezier(.22, .61, .36, 1); }
